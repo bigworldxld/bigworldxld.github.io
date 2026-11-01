@@ -698,14 +698,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    1.4k
+                    1.5k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    6 分
+                    7 分
                 </div>
                 
 
@@ -789,7 +789,7 @@
 </ol>
 <p>cd /d/hf-download/ </p>
 <p>export HF_ENDPOINT=<a target="_blank" rel="noopener" href="https://hf-mirror.com/">https://hf-mirror.com</a> </p>
-<p>./hfd.sh meta-llama/Llama-2-7b-chat-hf <br>  –hf_username 你的用户名 <br>  –hf_token 你的hf_token <br>  –tool aria2c -x 10</p>
+<p>./hfd.sh meta-llama/Llama-2-7b-chat-hf <br>  –hf_username 用户名<br>  –hf_token hf_token <br>  –tool aria2c -x 10</p>
 <h2 id="用-hfd-sh-下载整个仓库（只保留你要的-safetensors）"><a href="#用-hfd-sh-下载整个仓库（只保留你要的-safetensors）" class="headerlink" title="用 hfd.sh 下载整个仓库（只保留你要的 safetensors）"></a>用 hfd.sh 下载整个仓库（只保留你要的 safetensors）</h2><p>这个模型在 HuggingFace 的 Repo ID 是 <code>Comfy-Org/z_image_turbo</code>，用 <code>--include</code>只下载那个文件：</p>
 <p>export HF_ENDPOINT=<a target="_blank" rel="noopener" href="https://hf-mirror.com/">https://hf-mirror.com</a> </p>
 <pre class=" language-bash"><code class="language-bash">./hfd.sh Comfy-Org/Wan_2.2_ComfyUI_Repackaged \
@@ -826,6 +826,13 @@
 <p>./hfd.sh Comfy-Org/HunyuanVideo_1.5_repackaged –tool aria2c -x 10 –include  “split_files/diffusion_models/capybara_v0.1.safetensors” –local-dir ./</p>
 <p><a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/capybara_v0.1.safetensors">https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/capybara_v0.1.safetensors</a></p>
 <p><a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/capybara_v0.1.safetensors">https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/capybara_v0.1.safetensors</a></p>
+<p>./hfd.sh Qwen-Image-InstantX-ControlNets  –tool aria2c -x 10 –include  “split_files/controlnet/Qwen-Image-InstantX-ControlNet-Inpainting.safetensors” –local-dir ./</p>
+<p><a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/Qwen-Image-InstantX-ControlNets/resolve/main/split_files/controlnet/Qwen-Image-InstantX-ControlNet-Inpainting.safetensors">https://huggingface.co/Comfy-Org/Qwen-Image-InstantX-ControlNets/resolve/main/split_files/controlnet/Qwen-Image-InstantX-ControlNet-Inpainting.safetensors</a></p>
+<p>./hfd.sh Comfy-Org/Qwen-Image_ComfyUI –tool aria2c -x 10 –include  “split_files/diffusion_models/qwen_image_fp8_e4m3fn.safetensors” –include “split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors” –include “split_files/vae/qwen_image_vae.safetensors” –local-dir ./</p>
+<p><a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_fp8_e4m3fn.safetensors">https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_fp8_e4m3fn.safetensors</a></p>
+<p><a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors">https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors</a></p>
+<p>./hfd.sh Comfy-Org/Qwen-Image_ComfyUI   –tool aria2c -x 10 –include  “split_files/vae/qwen_image_vae.safetensors” –local-dir ./</p>
+<p><a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors">https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors</a></p>
 <p><strong>参数说明：</strong></p>
 <table>
 <thead>
