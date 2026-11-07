@@ -737,27 +737,27 @@
 <p>下面给你可直接抄的写法。</p>
 <hr>
 <h2 id="一、最稳：脚本里用-d-shell-quot-pm-grant-quot-预授权"><a href="#一、最稳：脚本里用-d-shell-quot-pm-grant-quot-预授权" class="headerlink" title="一、最稳：脚本里用 d.shell(&quot;pm grant ...&quot;) 预授权"></a>一、最稳：脚本里用 <code>d.shell("pm grant ...")</code> 预授权</h2><p>普通危险权限（相机、定位、存储、麦克风等）可以直接走 adb，不需要点弹窗：</p>
-<pre><code>import uiautomator2 as u2
+<pre class=" language-python"><code class="language-python"><span class="token keyword">import</span> uiautomator2 <span class="token keyword">as</span> u2
 
-d = u2.connect()  # 或 u2.connect("192.168.x.x")
+d <span class="token operator">=</span> u2<span class="token punctuation">.</span>connect<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment" spellcheck="true"># 或 u2.connect("192.168.x.x")</span>
 
-PKG = "com.xxx.targetapp"
+PKG <span class="token operator">=</span> <span class="token string">"com.xxx.targetapp"</span>
 
-perms = [
-    "android.permission.CAMERA",
-    "android.permission.ACCESS_FINE_LOCATION",
-    "android.permission.ACCESS_COARSE_LOCATION",
-    "android.permission.READ_EXTERNAL_STORAGE",
-    "android.permission.WRITE_EXTERNAL_STORAGE",   # Android 10- 用得到
-    "android.permission.RECORD_AUDIO",
-    "android.permission.READ_PHONE_STATE",
-]
+perms <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token string">"android.permission.CAMERA"</span><span class="token punctuation">,</span>
+    <span class="token string">"android.permission.ACCESS_FINE_LOCATION"</span><span class="token punctuation">,</span>
+    <span class="token string">"android.permission.ACCESS_COARSE_LOCATION"</span><span class="token punctuation">,</span>
+    <span class="token string">"android.permission.READ_EXTERNAL_STORAGE"</span><span class="token punctuation">,</span>
+    <span class="token string">"android.permission.WRITE_EXTERNAL_STORAGE"</span><span class="token punctuation">,</span>   <span class="token comment" spellcheck="true"># Android 10- 用得到</span>
+    <span class="token string">"android.permission.RECORD_AUDIO"</span><span class="token punctuation">,</span>
+    <span class="token string">"android.permission.READ_PHONE_STATE"</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span>
 
-for p in perms:
-    out = d.shell(["pm", "grant", PKG, p])
-    print(p, out)
+<span class="token keyword">for</span> p <span class="token keyword">in</span> perms<span class="token punctuation">:</span>
+    out <span class="token operator">=</span> d<span class="token punctuation">.</span>shell<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">"pm"</span><span class="token punctuation">,</span> <span class="token string">"grant"</span><span class="token punctuation">,</span> PKG<span class="token punctuation">,</span> p<span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>p<span class="token punctuation">,</span> out<span class="token punctuation">)</span>
 
-d.app_start(PKG)
+d<span class="token punctuation">.</span>app_start<span class="token punctuation">(</span>PKG<span class="token punctuation">)</span>
 </code></pre>
 <blockquote>
 <p>注意：</p>
@@ -768,15 +768,15 @@ d.app_start(PKG)
 </ul>
 </blockquote>
 <p>等价命令行：</p>
-<pre><code>adb shell pm grant com.xxx.targetapp android.permission.CAMERA
+<pre class=" language-bash"><code class="language-bash">adb shell pm grant com.xxx.targetapp android.permission.CAMERA
 </code></pre>
 <hr>
 <h2 id="二、运行时弹窗兜底：用-watcher-自动点“允许”"><a href="#二、运行时弹窗兜底：用-watcher-自动点“允许”" class="headerlink" title="二、运行时弹窗兜底：用 watcher 自动点“允许”"></a>二、运行时弹窗兜底：用 <code>watcher</code> 自动点“允许”</h2><p>对<strong>没法预授的弹窗</strong>（比如“仅本次允许”、特殊权限引导、国产 ROM 自定义弹窗），用 uiautomator2 的 watcher 在后台盯着：</p>
-<pre><code>d.watcher("PERM_ALLOW").when(text="允许").click()
-d.watcher("PERM_ALWAYS").when(text="始终允许").click()
-d.watcher("PERM_ONCE").when(text="仅本次允许").click()
-d.watcher("PERM_FG").when(text="仅在使用中允许").click()
-d.watcher.start()
+<pre class=" language-python"><code class="language-python">d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"PERM_ALLOW"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"PERM_ALWAYS"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"始终允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"PERM_ONCE"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"仅本次允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"PERM_FG"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"仅在使用中允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+d<span class="token punctuation">.</span>watcher<span class="token punctuation">.</span>start<span class="token punctuation">(</span><span class="token punctuation">)</span>
 </code></pre>
 <p>启动 app 前 <code>start()</code>，脚本跑完 <code>d.watcher.stop()</code>。</p>
 <p>watcher 是轮询机制，不是系统级拦截，所以<strong>点得会稍微晚一点点</strong>，但足够挡住普通权限弹窗。</p>
@@ -785,44 +785,44 @@ d.watcher.start()
 </blockquote>
 <hr>
 <h2 id="三、不用-watcher，也可以自己写“清弹窗”函数"><a href="#三、不用-watcher，也可以自己写“清弹窗”函数" class="headerlink" title="三、不用 watcher，也可以自己写“清弹窗”函数"></a>三、不用 watcher，也可以自己写“清弹窗”函数</h2><p>如果你不想常驻 watcher，可以在每个关键操作前调一次：</p>
-<pre><code>def clear_perm_popups(d, timeout=1.5):
-    labels = ["允许", "始终允许", "仅本次允许", "仅在使用中允许", "确定", "同意"]
-    for lb in labels:
-        if d(text=lb).wait(timeout=timeout):
-            d(text=lb).click()
-            d.wait_idle(0.3)
+<pre class=" language-python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">clear_perm_popups</span><span class="token punctuation">(</span>d<span class="token punctuation">,</span> timeout<span class="token operator">=</span><span class="token number">1.5</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    labels <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"允许"</span><span class="token punctuation">,</span> <span class="token string">"始终允许"</span><span class="token punctuation">,</span> <span class="token string">"仅本次允许"</span><span class="token punctuation">,</span> <span class="token string">"仅在使用中允许"</span><span class="token punctuation">,</span> <span class="token string">"确定"</span><span class="token punctuation">,</span> <span class="token string">"同意"</span><span class="token punctuation">]</span>
+    <span class="token keyword">for</span> lb <span class="token keyword">in</span> labels<span class="token punctuation">:</span>
+        <span class="token keyword">if</span> d<span class="token punctuation">(</span>text<span class="token operator">=</span>lb<span class="token punctuation">)</span><span class="token punctuation">.</span>wait<span class="token punctuation">(</span>timeout<span class="token operator">=</span>timeout<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            d<span class="token punctuation">(</span>text<span class="token operator">=</span>lb<span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+            d<span class="token punctuation">.</span>wait_idle<span class="token punctuation">(</span><span class="token number">0.3</span><span class="token punctuation">)</span>
 
-# 用法
-d.app_start(PKG)
-clear_perm_popups(d)
-d(text="登录").click()
-clear_perm_popups(d)
+<span class="token comment" spellcheck="true"># 用法</span>
+d<span class="token punctuation">.</span>app_start<span class="token punctuation">(</span>PKG<span class="token punctuation">)</span>
+clear_perm_popups<span class="token punctuation">(</span>d<span class="token punctuation">)</span>
+d<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"登录"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+clear_perm_popups<span class="token punctuation">(</span>d<span class="token punctuation">)</span>
 </code></pre>
 <p>这种方式比 watcher 更可控，也更容易调试。</p>
 <hr>
 <h2 id="四、特殊权限（不是-pm-grant-能搞定的）"><a href="#四、特殊权限（不是-pm-grant-能搞定的）" class="headerlink" title="四、特殊权限（不是 pm grant 能搞定的）"></a>四、特殊权限（不是 <code>pm grant</code> 能搞定的）</h2><p>这些<strong>别指望弹窗点允许</strong>，要直接跳设置页或用 appops：</p>
-<pre><code># 通知监听 / 无障碍 / 悬浮窗 / 管理所有文件
-d.shell("am start -a android.settings.action.MANAGE_OVERLAY_PERMISSION -d package:%s" % PKG)
-d.shell("am start -a android.settings.USAGE_ACCESS_SETTINGS")
-d.shell("am start -n com.android.settings/.Settings$ManageApplicationsActivity")
+<pre class=" language-python"><code class="language-python"><span class="token comment" spellcheck="true"># 通知监听 / 无障碍 / 悬浮窗 / 管理所有文件</span>
+d<span class="token punctuation">.</span>shell<span class="token punctuation">(</span><span class="token string">"am start -a android.settings.action.MANAGE_OVERLAY_PERMISSION -d package:%s"</span> <span class="token operator">%</span> PKG<span class="token punctuation">)</span>
+d<span class="token punctuation">.</span>shell<span class="token punctuation">(</span><span class="token string">"am start -a android.settings.USAGE_ACCESS_SETTINGS"</span><span class="token punctuation">)</span>
+d<span class="token punctuation">.</span>shell<span class="token punctuation">(</span><span class="token string">"am start -n com.android.settings/.Settings$ManageApplicationsActivity"</span><span class="token punctuation">)</span>
 </code></pre>
 <p>或者用 <code>appops set</code>：</p>
-<pre><code>d.shell(["appops", "set", PKG, "android:get_usage_stats", "allow"])
+<pre class=" language-python"><code class="language-python">d<span class="token punctuation">.</span>shell<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">"appops"</span><span class="token punctuation">,</span> <span class="token string">"set"</span><span class="token punctuation">,</span> PKG<span class="token punctuation">,</span> <span class="token string">"android:get_usage_stats"</span><span class="token punctuation">,</span> <span class="token string">"allow"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
 </code></pre>
 <p>这类权限通常只在“测试专用机”上一次性手动开好，别放每次脚本里点。</p>
 <hr>
-<h2 id="五、推荐组合（生产脚本这么写）"><a href="#五、推荐组合（生产脚本这么写）" class="headerlink" title="五、推荐组合（生产脚本这么写）"></a>五、推荐组合（生产脚本这么写）</h2><pre><code>def prepare_permissions(d, pkg):
-    for p in NORMAL_PERMS:
-        d.shell(["pm", "grant", pkg, p])
-    # watcher 兜底
-    d.watcher("p1").when(text="允许").click()
-    d.watcher("p2").when(text="始终允许").click()
-    d.watcher("p3").when(text="仅本次允许").click()
-    d.watcher.start()
+<h2 id="五、推荐组合（生产脚本这么写）"><a href="#五、推荐组合（生产脚本这么写）" class="headerlink" title="五、推荐组合（生产脚本这么写）"></a>五、推荐组合（生产脚本这么写）</h2><pre class=" language-python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">prepare_permissions</span><span class="token punctuation">(</span>d<span class="token punctuation">,</span> pkg<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">for</span> p <span class="token keyword">in</span> NORMAL_PERMS<span class="token punctuation">:</span>
+        d<span class="token punctuation">.</span>shell<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">"pm"</span><span class="token punctuation">,</span> <span class="token string">"grant"</span><span class="token punctuation">,</span> pkg<span class="token punctuation">,</span> p<span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token comment" spellcheck="true"># watcher 兜底</span>
+    d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"p1"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"p2"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"始终允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    d<span class="token punctuation">.</span>watcher<span class="token punctuation">(</span><span class="token string">"p3"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>when<span class="token punctuation">(</span>text<span class="token operator">=</span><span class="token string">"仅本次允许"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    d<span class="token punctuation">.</span>watcher<span class="token punctuation">.</span>start<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
-def teardown_watchers(d):
-    d.watcher.stop()
-    d.watcher.remove()
+<span class="token keyword">def</span> <span class="token function">teardown_watchers</span><span class="token punctuation">(</span>d<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    d<span class="token punctuation">.</span>watcher<span class="token punctuation">.</span>stop<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    d<span class="token punctuation">.</span>watcher<span class="token punctuation">.</span>remove<span class="token punctuation">(</span><span class="token punctuation">)</span>
 </code></pre>
 <p>首次跑之前，手动/批处理把特殊权限开掉；之后日常跑就靠 <code>pm grant + watcher</code>，基本可以做到无人值守。</p>
 <hr>
@@ -870,54 +870,54 @@ uvx <span class="token operator">--</span>version
 <span class="token comment" spellcheck="true"># 或 pipx install uiautomator2-mcp-server</span>
 </code></pre>
 <p>验证：</p>
-<pre><code>u2mcp --version
+<pre class=" language-bash"><code class="language-bash">u2mcp --version
 u2mcp stdio
 </code></pre>
 <blockquote>
 <p>注意 v0.2.0+ 必须带子命令 <code>stdio</code>，老教程里裸写 <code>u2mcp</code> 已经不行。</p>
 </blockquote>
 <p>方式 C：pip 全局装（不推荐，容易污染环境）</p>
-<pre><code>python -m pip install -U uiautomator2-mcp-server
+<pre class=" language-bash"><code class="language-bash">python -m pip <span class="token function">install</span> -U uiautomator2-mcp-server
 u2mcp stdio
 </code></pre>
 <p>方式 D：源码跑（要改代码才用）</p>
-<pre><code>git clone https://github.com/tanbro/uiautomator2-mcp-server.git
-cd uiautomator2-mcp-server
-uv sync
+<pre class=" language-bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/tanbro/uiautomator2-mcp-server.git
+<span class="token function">cd</span> uiautomator2-mcp-server
+uv <span class="token function">sync</span>
 uv run u2mcp stdio
 </code></pre>
 <h3 id="四、接-MCP-客户端（Windows-路径要点）"><a href="#四、接-MCP-客户端（Windows-路径要点）" class="headerlink" title="四、接 MCP 客户端（Windows 路径要点）"></a>四、接 MCP 客户端（Windows 路径要点）</h3><p>Cursor</p>
 <p>编辑 <code>%USERPROFILE%\.cursor\mcp.json</code>：</p>
-<pre><code>{
-  "mcpServers": {
-    "android": {
-      "command": "uvx",
-      "args": ["uiautomator2-mcp-server", "stdio"]
-    }
-  }
-}
+<pre class=" language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"android"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"uvx"</span><span class="token punctuation">,</span>
+      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"uiautomator2-mcp-server"</span><span class="token punctuation">,</span> <span class="token string">"stdio"</span><span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
 </code></pre>
 <p>重启 Cursor → Settings → MCP 里看 <code>android</code> 是否变绿、工具数 &gt; 0。</p>
 <p>如果 <code>uvx</code> 不在系统 PATH 而被 Cursor 找不到，把 command 换成绝对路径，例如：</p>
-<pre><code>"command": "C:\\Users\\你的用户名\\.local\\bin\\uvx.exe"
+<pre class=" language-json"><code class="language-json"><span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"C:\\Users\\你的用户名\\.local\\bin\\uvx.exe"</span>
 </code></pre>
 <p>Claude Desktop</p>
 <p>编辑 <code>%APPDATA%\Claude\claude_desktop_config.json</code>：</p>
-<pre><code>{
-  "mcpServers": {
-    "android": {
-      "command": "uvx",
-      "args": ["uiautomator2-mcp-server", "stdio"]
-    }
-  }
-}
+<pre class=" language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"android"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"uvx"</span><span class="token punctuation">,</span>
+      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"uiautomator2-mcp-server"</span><span class="token punctuation">,</span> <span class="token string">"stdio"</span><span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
 </code></pre>
 <p>Claude Code（CLI 一键挂）</p>
-<pre><code>claude mcp add --transport stdio uiautomator2-mcp-server -- uvx uiautomator2-mcp-server stdio
+<pre class=" language-bash"><code class="language-bash">claude mcp add --transport stdio uiautomator2-mcp-server -- uvx uiautomator2-mcp-server stdio
 </code></pre>
 <p>Codex</p>
 <p><code>~/.codex/config.toml</code>：</p>
-<pre><code>[mcp_servers.uiautomator2-mcp-server]
+<pre class=" language-toml"><code class="language-toml">[mcp_servers.uiautomator2-mcp-server]
 command = "uvx"
 args = ["uiautomator2-mcp-server", "stdio"]
 </code></pre>
@@ -928,10 +928,10 @@ args = ["uiautomator2-mcp-server", "stdio"]
 <li>Args：<code>uiautomator2-mcp-server stdio</code></li>
 </ul>
 <h3 id="五、环境变量与多设备"><a href="#五、环境变量与多设备" class="headerlink" title="五、环境变量与多设备"></a>五、环境变量与多设备</h3><p>服务走 ADB 自动发现。多台设备时告诉它连哪台，可以用 env 传：</p>
-<pre><code>"env": {
-  "ANDROID_SERIAL": "1b2c3d4e",
-  "ANDROID_HOME": "C:\\Android\\sdk"
-}
+<pre class=" language-json"><code class="language-json"><span class="token property">"env"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"ANDROID_SERIAL"</span><span class="token operator">:</span> <span class="token string">"1b2c3d4e"</span><span class="token punctuation">,</span>
+  <span class="token property">"ANDROID_HOME"</span><span class="token operator">:</span> <span class="token string">"C:\\Android\\sdk"</span>
+<span class="token punctuation">}</span>
 </code></pre>
 <p>或者先 <code>adb connect 192.168.1.50:5555</code> 再让服务自动选。</p>
 <p>要限制暴露哪些工具（省 token、防乱点），看仓库里 <code>tool filtering</code> 相关配置项，按文档传 env 或启动参数即可。</p>
@@ -981,16 +981,16 @@ args = ["uiautomator2-mcp-server", "stdio"]
 <h3 id="一、环境准备（Windows-11）"><a href="#一、环境准备（Windows-11）" class="headerlink" title="一、环境准备（Windows 11）"></a>一、环境准备（Windows 11）</h3><ol>
 <li>克隆 + 建环境</li>
 </ol>
-<pre><code>git clone https://github.com/microsoft/OmniParser.git
-cd OmniParser
-conda create -n omni python=3.12 -y
+<pre class=" language-bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/microsoft/OmniParser.git
+<span class="token function">cd</span> OmniParser
+conda create -n omni python<span class="token operator">=</span>3.12 -y
 conda activate omni
-pip install -r requirements.txt
+pip <span class="token function">install</span> -r requirements.txt
 </code></pre>
 <p>没装 conda 就用 <code>python -m venv .venv</code> + <code>.\.venv\Scripts\activate</code>。</p>
 <blockquote>
 <p>有 NVIDIA 卡（比如 12G 显存档）建议装 CUDA 版 torch：</p>
-<pre><code>pip install --index-url https://download.pytorch.org/whl/cu121 torch torchvision
+<pre class=" language-bash"><code class="language-bash">pip <span class="token function">install</span> --index-url https://download.pytorch.org/whl/cu121 torch torchvision
 </code></pre>
 <p>纯 CPU 能跑，但一帧几秒，只适合离线解析。</p>
 </blockquote>
@@ -998,7 +998,7 @@ pip install -r requirements.txt
 <li>下权重（V2）</li>
 </ol>
 <p>PowerShell 里逐条执行：</p>
-<pre><code>pip install -U "huggingface_hub[cli]"
+<pre class=" language-bash"><code class="language-bash">pip <span class="token function">install</span> -U <span class="token string">"huggingface_hub[cli]"</span>
 
 huggingface-cli download microsoft/OmniParser-v2.0 icon_detect_v3/model.pt --revision refs/pr/37 --local-dir weights
 
@@ -1007,19 +1007,19 @@ huggingface-cli download microsoft/OmniParser-v2.0 icon_caption/generation_confi
 huggingface-cli download microsoft/OmniParser-v2.0 icon_caption/model.safetensors --local-dir weights
 </code></pre>
 <p>然后重命名（<strong>这步必须做</strong>，代码找的是 <code>icon_caption_florence</code>）：</p>
-<pre><code>Rename-Item weights/icon_caption weights/icon_caption_florence
+<pre class=" language-bash"><code class="language-bash">Rename-Item weights/icon_caption weights/icon_caption_florence
 </code></pre>
 <p>最终布局：</p>
-<pre><code>OmniParser/weights/
+<pre class=" language-bash"><code class="language-bash">OmniParser/weights/
 ├── icon_detect_v3/model.pt
-└── icon_caption_florence/{config.json,generation_config.json,model.safetensors}
+└── icon_caption_florence/<span class="token punctuation">{</span>config.json,generation_config.json,model.safetensors<span class="token punctuation">}</span>
 </code></pre>
 <blockquote>
 <p>老教程写 <code>icon_detect/model.pt</code>，新版是 <code>icon_detect_v3</code>，以你克隆的 README 为准。</p>
 </blockquote>
 <hr>
 <h3 id="二、三种运行-调用方式"><a href="#二、三种运行-调用方式" class="headerlink" title="二、三种运行/调用方式"></a>二、三种运行/调用方式</h3><p>方式 A：Gradio Demo（最省事，先验证模型没坏）</p>
-<pre><code>conda activate omni
+<pre class=" language-bash"><code class="language-bash">conda activate omni
 python gradio_demo.py
 </code></pre>
 <p>打开 <code>http://127.0.0.1:7861</code>，传一张截图，能看到画框 + 文本描述就说明装对了。</p>
@@ -1027,41 +1027,41 @@ python gradio_demo.py
 <hr>
 <p>方式 B：Python 直接调 <code>util</code>（生产/脚本嵌入推荐）</p>
 <p>仓库里 <code>demo.ipynb</code> 和 <code>util/utils.py</code> 暴露了底层函数。最小可用写法：</p>
-<pre><code>from PIL import Image
-from util.utils import (
-    get_yolo_model, get_caption_model_processor,
-    check_ocr_box, get_som_labeled_img
-)
-import torch
+<pre class=" language-python"><code class="language-python"><span class="token keyword">from</span> PIL <span class="token keyword">import</span> Image
+<span class="token keyword">from</span> util<span class="token punctuation">.</span>utils <span class="token keyword">import</span> <span class="token punctuation">(</span>
+    get_yolo_model<span class="token punctuation">,</span> get_caption_model_processor<span class="token punctuation">,</span>
+    check_ocr_box<span class="token punctuation">,</span> get_som_labeled_img
+<span class="token punctuation">)</span>
+<span class="token keyword">import</span> torch
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
+device <span class="token operator">=</span> <span class="token string">"cuda"</span> <span class="token keyword">if</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>is_available<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">else</span> <span class="token string">"cpu"</span>
 
-yolo = get_yolo_model(model_path="weights/icon_detect_v3/model.pt")
-caption_proc = get_caption_model_processor(
-    model_name="florence2",
-    model_name_or_path="weights/icon_caption_florence",
-    device=device
-)
+yolo <span class="token operator">=</span> get_yolo_model<span class="token punctuation">(</span>model_path<span class="token operator">=</span><span class="token string">"weights/icon_detect_v3/model.pt"</span><span class="token punctuation">)</span>
+caption_proc <span class="token operator">=</span> get_caption_model_processor<span class="token punctuation">(</span>
+    model_name<span class="token operator">=</span><span class="token string">"florence2"</span><span class="token punctuation">,</span>
+    model_name_or_path<span class="token operator">=</span><span class="token string">"weights/icon_caption_florence"</span><span class="token punctuation">,</span>
+    device<span class="token operator">=</span>device
+<span class="token punctuation">)</span>
 
-img = Image.open("screenshot.png").convert("RGB")
-(ocr_text, ocr_bbox), _ = check_ocr_box(
-    img, display_img=False, use_paddleocr=True
-)
+img <span class="token operator">=</span> Image<span class="token punctuation">.</span>open<span class="token punctuation">(</span><span class="token string">"screenshot.png"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>convert<span class="token punctuation">(</span><span class="token string">"RGB"</span><span class="token punctuation">)</span>
+<span class="token punctuation">(</span>ocr_text<span class="token punctuation">,</span> ocr_bbox<span class="token punctuation">)</span><span class="token punctuation">,</span> _ <span class="token operator">=</span> check_ocr_box<span class="token punctuation">(</span>
+    img<span class="token punctuation">,</span> display_img<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span> use_paddleocr<span class="token operator">=</span><span class="token boolean">True</span>
+<span class="token punctuation">)</span>
 
-labeled_b64, label_coords, parsed = get_som_labeled_img(
-    img,
-    yolo,
-    BOX_TRESHOLD=0.05,
-    iou_threshold=0.1,
-    ocr_bbox=ocr_bbox,
-    ocr_text=ocr_text,
-    caption_model_processor=caption_proc,
-    use_local_semantics=True,
-    output_coord_in_ratio=True,
-)
+labeled_b64<span class="token punctuation">,</span> label_coords<span class="token punctuation">,</span> parsed <span class="token operator">=</span> get_som_labeled_img<span class="token punctuation">(</span>
+    img<span class="token punctuation">,</span>
+    yolo<span class="token punctuation">,</span>
+    BOX_TRESHOLD<span class="token operator">=</span><span class="token number">0.05</span><span class="token punctuation">,</span>
+    iou_threshold<span class="token operator">=</span><span class="token number">0.1</span><span class="token punctuation">,</span>
+    ocr_bbox<span class="token operator">=</span>ocr_bbox<span class="token punctuation">,</span>
+    ocr_text<span class="token operator">=</span>ocr_text<span class="token punctuation">,</span>
+    caption_model_processor<span class="token operator">=</span>caption_proc<span class="token punctuation">,</span>
+    use_local_semantics<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+    output_coord_in_ratio<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
 
-for el in parsed:
-    print(el["id"], el["bbox"], el["description"])
+<span class="token keyword">for</span> el <span class="token keyword">in</span> parsed<span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>el<span class="token punctuation">[</span><span class="token string">"id"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> el<span class="token punctuation">[</span><span class="token string">"bbox"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> el<span class="token punctuation">[</span><span class="token string">"description"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
 </code></pre>
 <p><code>parsed</code> 里每条元素带：</p>
 <ul>
@@ -1076,7 +1076,7 @@ for el in parsed:
 <hr>
 <p>方式 C：起 HTTP 服务（给 MCP / Agent / 多端调用）</p>
 <p>仓库自带 <code>omnitool/omniparserserver</code>：</p>
-<pre><code>cd omnitool/omniparserserver
+<pre class=" language-bash"><code class="language-bash"><span class="token function">cd</span> omnitool/omniparserserver
 python -m omniparserserver --device cuda --BOX_TRESHOLD 0.05
 </code></pre>
 <p>默认 <code>127.0.0.1:8000</code>，端点：</p>
@@ -1086,14 +1086,14 @@ python -m omniparserserver --device cuda --BOX_TRESHOLD 0.05
 <li><code>GET /config</code></li>
 </ul>
 <p>用 requests 调：</p>
-<pre><code>import requests, base64
-img_b64 = base64.b64encode(open("shot.png","rb").read()).decode()
+<pre class=" language-python"><code class="language-python"><span class="token keyword">import</span> requests<span class="token punctuation">,</span> base64
+img_b64 <span class="token operator">=</span> base64<span class="token punctuation">.</span>b64encode<span class="token punctuation">(</span>open<span class="token punctuation">(</span><span class="token string">"shot.png"</span><span class="token punctuation">,</span><span class="token string">"rb"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>decode<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
-r = requests.post("http://127.0.0.1:8000/parse",
-                  json={"image_base64": "data:image/png;base64,"+img_b64})
-ann = r.json()["annotation_list"]
-for a in ann:
-    print(a["bbox"], a["label"])
+r <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span><span class="token string">"http://127.0.0.1:8000/parse"</span><span class="token punctuation">,</span>
+                  json<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"image_base64"</span><span class="token punctuation">:</span> <span class="token string">"data:image/png;base64,"</span><span class="token operator">+</span>img_b64<span class="token punctuation">}</span><span class="token punctuation">)</span>
+ann <span class="token operator">=</span> r<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token string">"annotation_list"</span><span class="token punctuation">]</span>
+<span class="token keyword">for</span> a <span class="token keyword">in</span> ann<span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span><span class="token string">"bbox"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token string">"label"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
 </code></pre>
 <p><strong>这是接 Claude Code + uiautomator2-mcp 最舒服的形态</strong>：MCP 负责截图/点击，OmniParser 服务负责“看不懂时出坐标”。</p>
 <blockquote>
@@ -1110,17 +1110,17 @@ for a in ann:
 <li><code>d.click(x, y)</code></li>
 </ol>
 <p>伪代码：</p>
-<pre><code>def vision_dismiss(d, parser_url):
-    d.screenshot("shot.png")
-    b64 = base64.b64encode(open("shot.png","rb").read()).decode()
-    ann = requests.post(parser_url+"/parse",
-        json={"image_base64":"data:image/png;base64,"+b64}).json()["annotation_list"]
-    for a in ann:
-        if any(k in a["label"].lower() for k in ["allow","允许","相机","location","定位"]):
-            x1,y1,x2,y2 = a["bbox"]
-            d.click((x1+x2)//2, (y1+y2)//2)
-            return True
-    return False
+<pre class=" language-python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">vision_dismiss</span><span class="token punctuation">(</span>d<span class="token punctuation">,</span> parser_url<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    d<span class="token punctuation">.</span>screenshot<span class="token punctuation">(</span><span class="token string">"shot.png"</span><span class="token punctuation">)</span>
+    b64 <span class="token operator">=</span> base64<span class="token punctuation">.</span>b64encode<span class="token punctuation">(</span>open<span class="token punctuation">(</span><span class="token string">"shot.png"</span><span class="token punctuation">,</span><span class="token string">"rb"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>decode<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    ann <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>parser_url<span class="token operator">+</span><span class="token string">"/parse"</span><span class="token punctuation">,</span>
+        json<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"image_base64"</span><span class="token punctuation">:</span><span class="token string">"data:image/png;base64,"</span><span class="token operator">+</span>b64<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token string">"annotation_list"</span><span class="token punctuation">]</span>
+    <span class="token keyword">for</span> a <span class="token keyword">in</span> ann<span class="token punctuation">:</span>
+        <span class="token keyword">if</span> any<span class="token punctuation">(</span>k <span class="token keyword">in</span> a<span class="token punctuation">[</span><span class="token string">"label"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>lower<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">for</span> k <span class="token keyword">in</span> <span class="token punctuation">[</span><span class="token string">"allow"</span><span class="token punctuation">,</span><span class="token string">"允许"</span><span class="token punctuation">,</span><span class="token string">"相机"</span><span class="token punctuation">,</span><span class="token string">"location"</span><span class="token punctuation">,</span><span class="token string">"定位"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            x1<span class="token punctuation">,</span>y1<span class="token punctuation">,</span>x2<span class="token punctuation">,</span>y2 <span class="token operator">=</span> a<span class="token punctuation">[</span><span class="token string">"bbox"</span><span class="token punctuation">]</span>
+            d<span class="token punctuation">.</span>click<span class="token punctuation">(</span><span class="token punctuation">(</span>x1<span class="token operator">+</span>x2<span class="token punctuation">)</span><span class="token operator">//</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>y1<span class="token operator">+</span>y2<span class="token punctuation">)</span><span class="token operator">//</span><span class="token number">2</span><span class="token punctuation">)</span>
+            <span class="token keyword">return</span> <span class="token boolean">True</span>
+    <span class="token keyword">return</span> <span class="token boolean">False</span>
 </code></pre>
 <p>这样 90% 走 u2 确定性点击，只有自绘弹窗才烧一次 GPU 推理。</p>
 <hr>
@@ -1533,17 +1533,16 @@ result <span class="token operator">=</span> client<span class="token punctuatio
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="far fa-dot-circle"></i>&nbsp;本篇
-            </div>
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2026/11/01/57955.html">
+                <a href="/2026/11/07/41048.html">
                     <div class="card-image">
                         
-                        <img src="https://web-assets.lobehub.com/landing-rr/prod/assets/logo-DauBOjoN.png" class="responsive-img" alt="自动化mcp工具">
+                        <img src="https://yydsxx.com/logo.gif" class="responsive-img" alt="定位图片查询">
                         
-                        <span class="card-title">自动化mcp工具</span>
+                        <span class="card-title">定位图片查询</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -1553,9 +1552,9 @@ result <span class="token operator">=</span> client<span class="token punctuatio
                         
                     </div>
                     <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-01
-                            </span>
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-11-07
+                        </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
@@ -1568,7 +1567,6 @@ result <span class="token operator">=</span> client<span class="token punctuatio
                         </span>
                     </div>
                 </div>
-
                 
                 <div class="card-action article-tags">
                     
@@ -1576,12 +1574,12 @@ result <span class="token operator">=</span> client<span class="token punctuatio
                         <span class="chip bg-color">tool</span>
                     </a>
                     
-                    <a href="/tags/mcp/">
-                        <span class="chip bg-color">mcp</span>
-                    </a>
-                    
                     <a href="/tags/skill/">
                         <span class="chip bg-color">skill</span>
+                    </a>
+                    
+                    <a href="/tags/images/">
+                        <span class="chip bg-color">images</span>
                     </a>
                     
                 </div>
