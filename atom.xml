@@ -6,7 +6,7 @@
   <link href="https://bigworldxld.github.io/atom.xml" rel="self"/>
   
   <link href="https://bigworldxld.github.io/"/>
-  <updated>2026-11-07T10:06:44.020Z</updated>
+  <updated>2026-11-21T07:58:59.918Z</updated>
   <id>https://bigworldxld.github.io/</id>
   
   <author>
@@ -15,6 +15,64 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>手机端运行脚本</title>
+    <link href="https://bigworldxld.github.io/2026/11/21/61090.html"/>
+    <id>https://bigworldxld.github.io/2026/11/21/61090.html</id>
+    <published>2026-11-21T00:00:00.000Z</published>
+    <updated>2026-11-21T07:58:59.918Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;link rel=&quot;stylesheet&quot; class=&quot;aplayer-secondary-style-marker&quot; href=&quot;\assets\css\APlayer.min.css&quot;&gt;&lt;script src=&quot;\assets\js\APlayer.min.js&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="tool" scheme="https://bigworldxld.github.io/categories/tool/"/>
+    
+    
+    <category term="termux" scheme="https://bigworldxld.github.io/tags/termux/"/>
+    
+    <category term="apk" scheme="https://bigworldxld.github.io/tags/apk/"/>
+    
+    <category term="Shizuku" scheme="https://bigworldxld.github.io/tags/Shizuku/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>LLM记忆底层架构</title>
+    <link href="https://bigworldxld.github.io/2026/11/20/64887.html"/>
+    <id>https://bigworldxld.github.io/2026/11/20/64887.html</id>
+    <published>2026-11-20T00:00:00.000Z</published>
+    <updated>2026-11-21T08:12:25.407Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;link rel=&quot;stylesheet&quot; class=&quot;aplayer-secondary-style-marker&quot; href=&quot;\assets\css\APlayer.min.css&quot;&gt;&lt;script src=&quot;\assets\js\APlayer.min.js&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="tool" scheme="https://bigworldxld.github.io/categories/tool/"/>
+    
+    
+    <category term="openclaw" scheme="https://bigworldxld.github.io/tags/openclaw/"/>
+    
+    <category term="horus" scheme="https://bigworldxld.github.io/tags/horus/"/>
+    
+    <category term="muse" scheme="https://bigworldxld.github.io/tags/muse/"/>
+    
+  </entry>
   
   <entry>
     <title>定位图片查询</title>

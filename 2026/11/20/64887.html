@@ -1,0 +1,2233 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="LLM记忆底层架构, blogs,互联网,测试,大数据,生活,记录">
+    <meta name="description" content="下面把市面主流 LLM 记忆助手按「开源 Agent 类 / 云厂商 Chat 类 / 手机系统助手类 / 记忆中间件类」四组拆开，讲清各自的记忆原理、记忆分类、层次结构，最后给一张横向对照表。你提到的 OpenClaw、Hurmus（实为">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>LLM记忆底层架构 | 读序</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 5.4.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="读序" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">读序</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+      <i class="fas fa-chevron-down" aria-hidden="true" style="zoom: 0.6;"></i>
+    </a>
+    <ul class="sub-nav menus_item_child ">
+      
+      <li>
+        <a href="/archives">
+          
+          <i class="fas fa-hourglass-half" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>时轴</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/pdf">
+          
+          <i class="fas fa-file-pdf" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>PDF</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/sql">
+          
+          <i class="fas fa-database" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>SQL</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/desktop">
+          
+          <i class="fas fa-desktop" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>Desktop</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/my_nav">
+          
+          <i class="fas fa-search" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>Nav</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/duxu-dailylife">
+          
+          <i class="fas fa-pen" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>blog</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/books" class="waves-effect waves-light">
+
+      
+      <i class="fas fa-list" style="zoom: 0.6;"></i>
+      
+      <span>Medias</span>
+      <i class="fas fa-chevron-down" aria-hidden="true" style="zoom: 0.6;"></i>
+    </a>
+    <ul class="sub-nav menus_item_child ">
+      
+      <li>
+        <a href="/musics">
+          
+          <i class="fas fa-music" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>musics</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/books">
+          
+          <i class="fas fa-book" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>books</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/videos">
+          
+          <i class="fas fa-film" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>videos</span>
+        </a>
+      </li>
+      
+      <li>
+        <a href="/galleries">
+          
+          <i class="fas fa-image" style="margin-top: -20px; zoom: 0.6;"></i>
+          
+          <span>galleries</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">读序</div>
+        <div class="logo-desc">
+            
+            我们每一个人都因为生存而充满焦虑，我们真实的存在被不真实的存在所笼罩。而实际上，真正的我们并不会受到不真实存在的威胁。
+            
+        </div>
+    </div>
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="javascript:;">
+			
+				<i class="fa-fw fas fa-archive"></i>
+			
+			归档
+			<span class="m-icon"><i class="fas fa-chevron-right"></i></span>
+		</a>
+            <ul  style="background:  ;" >
+              
+                <li>
+
+                  <a href="/archives " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-hourglass-half" style="position: absolute;left:28px" ></i>
+			      
+		          <span>时轴</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/pdf " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-file-pdf" style="position: absolute;left:28px" ></i>
+			      
+		          <span>PDF</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/sql " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-database" style="position: absolute;left:28px" ></i>
+			      
+		          <span>SQL</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/desktop " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-desktop" style="position: absolute;left:28px" ></i>
+			      
+		          <span>Desktop</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/my_nav " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-search" style="position: absolute;left:28px" ></i>
+			      
+		          <span>Nav</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/duxu-dailylife " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-pen" style="position: absolute;left:28px" ></i>
+			      
+		          <span>blog</span>
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="javascript:;">
+			
+				<i class="fa-fw fas fa-list"></i>
+			
+			Medias
+			<span class="m-icon"><i class="fas fa-chevron-right"></i></span>
+		</a>
+            <ul  style="background:  ;" >
+              
+                <li>
+
+                  <a href="/musics " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-music" style="position: absolute;left:28px" ></i>
+			      
+		          <span>musics</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/books " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-book" style="position: absolute;left:28px" ></i>
+			      
+		          <span>books</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/videos " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-film" style="position: absolute;left:28px" ></i>
+			      
+		          <span>videos</span>
+                  </a>
+                </li>
+              
+                <li>
+
+                  <a href="/galleries " style="margin-left:50px">
+				  
+				   <i class="fa fas fa-image" style="position: absolute;left:28px" ></i>
+			      
+		          <span>galleries</span>
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/bigworldxld/bigworldxld.github.io" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Fork Me
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/bigworldxld/bigworldxld.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+<script src="/libs/cryptojs/crypto-js.min.js"></script>
+<script>
+    (function() {
+        let pwd = '';
+        if (pwd && pwd.length > 0) {
+            if (pwd !== CryptoJS.SHA256(prompt('请使用开启大门的钥匙')).toString(CryptoJS.enc.Hex)) {
+                alert('密钥错误，将返回主页！');
+                location.href = '/';
+            }
+        }
+    })();
+</script>
+
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-banner-dark.png')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">LLM记忆底层架构</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        padding: 35px 0 15px 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        padding-bottom: 30px;
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/openclaw/">
+                                <span class="chip bg-color">openclaw</span>
+                            </a>
+                        
+                            <a href="/tags/horus/">
+                                <span class="chip bg-color">horus</span>
+                            </a>
+                        
+                            <a href="/tags/muse/">
+                                <span class="chip bg-color">muse</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/tool/" class="post-category">
+                                tool
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-11-20
+                </div>
+                
+
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    6.5k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    23 分
+                </div>
+                
+
+                
+				
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+				
+
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>下面把<strong>市面主流 LLM 记忆助手</strong>按「开源 Agent 类 / 云厂商 Chat 类 / 手机系统助手类 / 记忆中间件类」四组拆开，讲清各自的<strong>记忆原理、记忆分类、层次结构</strong>，最后给一张横向对照表。你提到的 OpenClaw、Hurmus（实为 Horus）、元宝、豆包、Muse、小布、YOYO、小艺 Work 都会覆盖，并补上 Mem0 / Zep / Letta(MemGPT) 这些底层记忆层。</p>
+<hr>
+<h2 id="一、先给通用底座：LLM-记忆的「三层-四类」模型"><a href="#一、先给通用底座：LLM-记忆的「三层-四类」模型" class="headerlink" title="一、先给通用底座：LLM 记忆的「三层 + 四类」模型"></a>一、先给通用底座：LLM 记忆的「三层 + 四类」模型</h2><p>几乎所有产品都逃不出这个骨架：</p>
+<p><strong>按存储层次（从近到远）</strong></p>
+<ul>
+<li><strong>L0 工作记忆 / 上下文窗口</strong>：当前会话 raw history，Token 受限，直接拼进 prompt</li>
+<li><strong>L1 热记忆 / 长期摘要</strong>：系统提示词里常驻的小而稳事实（偏好、身份、规则）</li>
+<li><strong>L2 情景/语义记忆库</strong>：外部存储（文件 / SQLite / 向量库 / 图库），按需召回</li>
+<li><strong>L3 归档 / 冷存储</strong>：全量历史、工具日志、原始文档，低频回填</li>
+</ul>
+<p><strong>按认知分类（内容用途）</strong></p>
+<ul>
+<li><strong>语义记忆</strong>：稳定事实（”我用 TypeScript”、”我对芒果过敏”）</li>
+<li><strong>情景记忆</strong>：发生过的事（”昨天修过登录 bug”）</li>
+<li><strong>程序记忆</strong>：规则/技能/工作流（AGENTS.md、工具调用规范）</li>
+<li><strong>工作记忆</strong>：当前任务态（正在改哪个文件、刚跑了什么命令）</li>
+</ul>
+<p><strong>召回机制</strong>：向量相似 + BM25 关键词混合检索，或时序图遍历，命中后塞回上下文。</p>
+<hr>
+<h2 id="二、开源-本地-Agent-类"><a href="#二、开源-本地-Agent-类" class="headerlink" title="二、开源 / 本地 Agent 类"></a>二、开源 / 本地 Agent 类</h2><h3 id="1-OpenClaw（小龙虾，本地优先）"><a href="#1-OpenClaw（小龙虾，本地优先）" class="headerlink" title="1. OpenClaw（小龙虾，本地优先）"></a>1. OpenClaw（小龙虾，本地优先）</h3><ul>
+<li><p><strong>原理</strong>：<strong>文件即记忆</strong>。工作区里 <code>MEMORY.md</code>（长期）、<code>memory/YYYY-MM-DD.md</code>（日记）、<code>DREAMS.md</code>（做梦 consolidation）都是纯 Markdown，会话启动注入系统提示词；压缩前跑 silent flush 防丢上下文；可选 <code>dreaming</code> 后台把短期信号打分晋升到长期。</p>
+</li>
+<li><p>分类</p>
+<p>：</p>
+<ul>
+<li>热记忆 = MEMORY.md（偏好/决策）</li>
+<li>日记 = 当日/昨日 running context</li>
+<li>承诺记忆 = 短期 follow-up（面试后回访）</li>
+<li>知识层 = memory-wiki 插件（claim+evidence+矛盾跟踪）</li>
+</ul>
+</li>
+<li><p><strong>层次</strong>：上下文（本次对话）→ 日记（天级）→ MEMORY.md（永久）→ 外部后端（SQLite / LanceDB / Honcho / QMD）</p>
+</li>
+<li><p><strong>检索</strong>：向量 + BM25 混合，<code>memory_search</code> / <code>memory_get</code> 工具调用</p>
+</li>
+<li><p><strong>特点</strong>：完全本地、可 git diff、人工可直接改文件改认知。<strong>开源免费 + 本地化部署</strong>，很适合接本地 Ollama 做 embedding。</p>
+</li>
+</ul>
+<h3 id="2-Horus（你写的-Hurmus，应为-Horus）"><a href="#2-Horus（你写的-Hurmus，应为-Horus）" class="headerlink" title="2. Horus（你写的 Hurmus，应为 Horus）"></a>2. Horus（你写的 Hurmus，应为 Horus）</h3><ul>
+<li><p><strong>原理</strong>：<strong>两库分离</strong>——durable record（本地嵌入式存储，存 claim/kind/scope/confidence/status/审计链）+ recall index（本机向量索引，embedding 本地出，无 host 时退化为关键词）。记忆只做 context，<strong>不参与置信度判定</strong>。</p>
+</li>
+<li><p>分类</p>
+<p>：</p>
+<ul>
+<li>incident memory（调查自动沉淀，含最近 20 条 hint）</li>
+<li>confirmed outcome（人工 confirm，PII 门控）</li>
+<li>authored claim（代码事实/契约/决策/坑位）</li>
+</ul>
+</li>
+<li><p><strong>层次</strong>：项目隔离 → 本地 <code>~/.horus</code> 持久记录 → 本机向量召回分区（<code>#incident-hints</code>）→ 可选云同步（仅持久记录，向量不同步）</p>
+</li>
+<li><p><strong>特点</strong>：工程排障场景专用，强审计、强项目隔离，不做用户画像。</p>
+</li>
+</ul>
+<h3 id="3-Letta（原-MemGPT）-Mem0-Zep（记忆中间件，常被-Agent-内嵌）"><a href="#3-Letta（原-MemGPT）-Mem0-Zep（记忆中间件，常被-Agent-内嵌）" class="headerlink" title="3. Letta（原 MemGPT）/ Mem0 / Zep（记忆中间件，常被 Agent 内嵌）"></a>3. Letta（原 MemGPT）/ Mem0 / Zep（记忆中间件，常被 Agent 内嵌）</h3><ul>
+<li><strong>Letta</strong>：OS 分页模型。<strong>core memory</strong>（常驻上下文的 block：persona/human/custom）→ <strong>recall memory</strong>（可搜索归档）→ <strong>archival memory</strong>（冷存储）。Agent 自己调工具读写自己的记忆块，自我编辑。</li>
+<li><strong>Mem0</strong>：抽取流水线。对话 → LLM 抽 fact → 向量化存 user_id 下 → 检索 top-K 回填。单遍分层蒸馏，重 token 效率。</li>
+<li><strong>Zep</strong>：时序知识图谱（Graphiti）。实体+关系带 <code>valid_from/valid_to</code>，能答”他上季度用什么套餐、现在用什么”。重事实一致性。</li>
+</ul>
+<hr>
+<h2 id="三、云厂商-Chat-类（元宝-豆包-Qwen-Kimi-ChatGPT）"><a href="#三、云厂商-Chat-类（元宝-豆包-Qwen-Kimi-ChatGPT）" class="headerlink" title="三、云厂商 Chat 类（元宝 / 豆包 / Qwen / Kimi / ChatGPT）"></a>三、云厂商 Chat 类（元宝 / 豆包 / Qwen / Kimi / ChatGPT）</h2><h3 id="4-腾讯元宝"><a href="#4-腾讯元宝" class="headerlink" title="4. 腾讯元宝"></a>4. 腾讯元宝</h3><ul>
+<li><strong>原理</strong>：大窗口（256K）+ Agent Memory 分层管道。L0 原始对话 → L1 原子记忆（事实/偏好/约束抽取）→ L2 场景聚合 → L3 用户画像蒸馏；工具结果走 context offloading，只留摘要+索引。</li>
+<li><strong>分类</strong>：原子事实、场景任务记忆、长期画像、会话缓冲</li>
+<li><strong>层次</strong>：会话上下文 → 原子记忆层 → 场景归纳层 → 画像层 → 外部 KV/向量</li>
+<li><strong>特点</strong>：偏”长任务不丢线”，腾讯云 Agent Memory 2.0 已扩展到 Team Memory。</li>
+</ul>
+<h3 id="5-豆包"><a href="#5-豆包" class="headerlink" title="5. 豆包"></a>5. 豆包</h3><ul>
+<li><strong>原理</strong>：<strong>显式指令驱动 + 轻量画像</strong>。主要记你明说”记住 X”的锚点，也做对话聚类摘要出高置信偏好（如”编程经验丰富 0.92”），写进 system prompt 小抄。</li>
+<li><strong>分类</strong>：显式事实锚点（职业/工具/忌口）、隐式偏好画像、会话摘要</li>
+<li><strong>层次</strong>：当前对话 → 记忆卡片（约 30–50 条 FIFO）→ System Prompt 注入</li>
+<li><strong>特点</strong>：不脑补、不深推理，响应快、成本低，关闭开关即失效。</li>
+</ul>
+<h3 id="6-Qwen-Chat-Kimi-ChatGPT（参照系）"><a href="#6-Qwen-Chat-Kimi-ChatGPT（参照系）" class="headerlink" title="6. Qwen Chat / Kimi / ChatGPT（参照系）"></a>6. Qwen Chat / Kimi / ChatGPT（参照系）</h3><ul>
+<li>Qwen：50 条上限记忆项 + 聊天记录引用双开关，纯文本拼 prompt。</li>
+<li>Kimi：记忆空间存偏好，对话中引用。</li>
+<li>ChatGPT（2026）：自动更新记忆 + 记忆摘要可查看/纠正/删除，回答标记忆来源。</li>
+</ul>
+<hr>
+<h2 id="四、手机系统助手类（小布-YOYO-小艺-Work）"><a href="#四、手机系统助手类（小布-YOYO-小艺-Work）" class="headerlink" title="四、手机系统助手类（小布 / YOYO / 小艺 Work）"></a>四、手机系统助手类（小布 / YOYO / 小艺 Work）</h2><h3 id="7-OPPO-小布助手（ColorOS-17）"><a href="#7-OPPO-小布助手（ColorOS-17）" class="headerlink" title="7. OPPO 小布助手（ColorOS 17）"></a>7. OPPO 小布助手（ColorOS 17）</h3><ul>
+<li><strong>原理</strong>：端云协同 + <strong>个性化感知</strong>。记称呼/表达风格/习惯/最近在做的事，结合位置、日历、航班、路况做主动服务（”到店推点单”、”选错站模拟来电”）。</li>
+<li><strong>分类</strong>：身份偏好（怎么称呼你）、兴趣习惯、近期事务（旅行/排队/停车）、环境情境（此刻在哪干嘛）</li>
+<li><strong>层次</strong>：端侧情境感知（实时）→ 小布空间（待办/行程结构化）→ 云侧画像（跨会话）→ 700+ 服务意图路由</li>
+<li><strong>特点</strong>：记忆不只为”聊天像人”，更为<strong>主动推服务</strong>。</li>
+</ul>
+<h3 id="8-荣耀-YOYO-记忆-YOYO-NEXT"><a href="#8-荣耀-YOYO-记忆-YOYO-NEXT" class="headerlink" title="8. 荣耀 YOYO 记忆 / YOYO NEXT"></a>8. 荣耀 YOYO 记忆 / YOYO NEXT</h3><ul>
+<li><strong>原理</strong>：MagicOS 10 统一记忆底座，<strong>收录 + 摘要 + 提醒</strong>三合一。三指下滑收网页/视频/照片，AI 出摘要分段；对话里抽姓名/年龄/偏好入记忆；长视频（B站/抖音/本地）解析高光。</li>
+<li><strong>分类</strong>：素材记忆（收藏/视频/文档）、对话实体记忆（人/偏好）、待办提醒记忆、全局长期画像</li>
+<li><strong>层次</strong>：端侧捕获 → YOYO 记忆库（跨设备同步）→ 系统级 Agent Harness 调度（感知-记忆-规划-执行）</li>
+<li><strong>特点</strong>：<strong>OS 级长期记忆</strong>，服务找人而非人找服务。</li>
+</ul>
+<h3 id="9-华为小艺-Work（内测）"><a href="#9-华为小艺-Work（内测）" class="headerlink" title="9. 华为小艺 Work（内测）"></a>9. 华为小艺 Work（内测）</h3><ul>
+<li><strong>原理</strong>：跨会话摘要式记忆。总结对话里个人偏好、行程、家庭成员、工作信息，加密存云，多端同步，不用于训练。</li>
+<li><strong>分类</strong>：偏好类、行程类、关系类（家人）、工作上下文</li>
+<li><strong>层次</strong>：单次对话 → 会话摘要 → 跨会话记忆库 → 鸿蒙多端同步</li>
+<li><strong>特点</strong>：偏办公/代码/设计任务态延续，隐私声明明确不入训。</li>
+</ul>
+<hr>
+<h2 id="五、Meta-Muse（个人-Agent-型）"><a href="#五、Meta-Muse（个人-Agent-型）" class="headerlink" title="五、Meta Muse（个人 Agent 型）"></a>五、Meta Muse（个人 Agent 型）</h2><ul>
+<li><strong>原理</strong>：独立云 VM + 三个可编辑 Markdown：<code>Soul.md</code>（语气/边界）、<code>Identity.md</code>（名字/头像/声音）、<code>Memory.md</code>（关于你的事实）；记忆来源=直说事实+观察模式+Connector 上下文+Memory.md 本身。</li>
+<li><strong>分类</strong>：人格设定（Soul）、身份（Identity）、事实记忆（Memory）、任务/项目态、Connector 拉取的日历邮件上下文</li>
+<li><strong>层次</strong>：Main Chat 持久线程 → Side Chats 临时 → Memory.md 热注入 → 云 VM 文件系统/凭证库</li>
+<li><strong>特点</strong>：和 OpenClaw 的”文件即记忆”同源思路，但跑在 Meta 云隔离 VM 里，带审批流。</li>
+</ul>
+<hr>
+<h2 id="六、横向对照表"><a href="#六、横向对照表" class="headerlink" title="六、横向对照表"></a>六、横向对照表</h2><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>记忆载体</th>
+<th>热记忆</th>
+<th>长期库</th>
+<th>检索方式</th>
+<th>分类粒度</th>
+<th>本地/云</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenClaw</td>
+<td>Markdown 文件</td>
+<td>MEMORY.md</td>
+<td>日记+MEMORY+wiki</td>
+<td>向量+BM25</td>
+<td>事实/日记/承诺/知识</td>
+<td>本地</td>
+</tr>
+<tr>
+<td>Horus</td>
+<td>嵌入式记录+本机向量</td>
+<td>无（按需召回）</td>
+<td>durable claim</td>
+<td>向量+关键词+指纹</td>
+<td>事故/结论/代码事实</td>
+<td>本地+可选云同步</td>
+</tr>
+<tr>
+<td>Letta</td>
+<td>Memory Blocks</td>
+<td>core block</td>
+<td>recall/archival</td>
+<td>工具分页+相似</td>
+<td>persona/human/state</td>
+<td>自托管/云</td>
+</tr>
+<tr>
+<td>Mem0</td>
+<td>向量+元数据</td>
+<td>top-K 注入</td>
+<td>user 向量库</td>
+<td>余弦+过滤</td>
+<td>原子 fact</td>
+<td>库/云</td>
+</tr>
+<tr>
+<td>Zep</td>
+<td>时序图</td>
+<td>图入口节点</td>
+<td>Graphiti 图</td>
+<td>图遍历+向量</td>
+<td>实体关系+有效期</td>
+<td>云/自托管图库</td>
+</tr>
+<tr>
+<td>元宝</td>
+<td>分层管道</td>
+<td>原子记忆</td>
+<td>场景/画像层</td>
+<td>抽取+召回</td>
+<td>L0–L3 四级</td>
+<td>云</td>
+</tr>
+<tr>
+<td>豆包</td>
+<td>记忆卡片</td>
+<td>System Prompt 小抄</td>
+<td>30–50 条 FIFO</td>
+<td>全量拼接</td>
+<td>显式锚点+隐式偏好</td>
+<td>云</td>
+</tr>
+<tr>
+<td>小布</td>
+<td>端云画像</td>
+<td>情境感知</td>
+<td>小布空间+云画像</td>
+<td>意图路由</td>
+<td>身份/习惯/事务/情境</td>
+<td>端云</td>
+</tr>
+<tr>
+<td>YOYO</td>
+<td>统一记忆底座</td>
+<td>全局长期记忆</td>
+<td>跨设备记忆库</td>
+<td>系统调度召回</td>
+<td>素材/实体/待办/画像</td>
+<td>端云</td>
+</tr>
+<tr>
+<td>小艺 Work</td>
+<td>会话摘要</td>
+<td>跨会话摘要</td>
+<td>加密云库</td>
+<td>摘要注入</td>
+<td>偏好/行程/家人/工作</td>
+<td>云+多端</td>
+</tr>
+<tr>
+<td>Muse</td>
+<td>Soul/Identity/Memory.md</td>
+<td>三文件注入</td>
+<td>云 VM 文件+凭证</td>
+<td>文件直读+观察</td>
+<td>人格/身份/事实/任务</td>
+<td>云隔离 VM</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="七、一句话总结差异"><a href="#七、一句话总结差异" class="headerlink" title="七、一句话总结差异"></a>七、一句话总结差异</h2><ul>
+<li><strong>要完全可控、本地跑、改文件即改认知</strong> → OpenClaw（搭配本地 Ollama 出 embedding 很顺）、Horus（排障专用）</li>
+<li><strong>要嵌进自己 Agent 做生产级记忆</strong> → Mem0（快）、Zep（时序准）、Letta（自治强）</li>
+<li><strong>要 C 端聊天”记得我”</strong> → 元宝（长任务分层深）、豆包（轻量锚点）、Qwen/Kimi/ChatGPT（卡片式）</li>
+<li><strong>要手机 OS 级主动服务</strong> → 小布、YOYO、小艺 Work（记忆喂给意图路由，不只喂给对话框）</li>
+<li><strong>要个人 Agent 带执行环境</strong> → Muse（云 VM + 三 Markdown）、OpenClaw（本地 VM 替代）</li>
+</ul>
+<p><strong>你想先看 OpenClaw、Mem0 还是 YOYO 的记忆表结构与召回 Prompt 模板？</strong></p>
+<p>OpenClaw 的底层逻辑可以用一句话概括：<strong>它是一个运行在你机器上的长驻 Node.js 网关（Gateway），把”消息渠道 + LLM 大脑 + 本地执行手脚 + 文件化记忆”四个部分通过一个事件循环串成 ReAct 闭环</strong>。它不是简单的聊天机器人外壳，而是一套个人智能体的运行时（runtime）。</p>
+<p>下面先把 OpenClaw 自己拆透，再放到市场里和 LangGraph / CrewAI / AutoGen 等框架横向比对。</p>
+<h2 id="🦞-OpenClaw-的底层架构"><a href="#🦞-OpenClaw-的底层架构" class="headerlink" title="🦞 OpenClaw 的底层架构"></a>🦞 OpenClaw 的底层架构</h2><h3 id="1-整体拓扑：单内核、多入口"><a href="#1-整体拓扑：单内核、多入口" class="headerlink" title="1. 整体拓扑：单内核、多入口"></a>1. 整体拓扑：单内核、多入口</h3><p>OpenClaw 采用”多入口、单内核”的运行时模型 ：</p>
+<ul>
+<li><p><strong>Ingress（入口层）</strong>：WhatsApp / Telegram / Discord / Slack / 飞书 / 钉钉等 26+ 消息渠道，加上 Webhook、Cron 定时任务</p>
+</li>
+<li><p><strong>Control Plane（控制面）</strong>：Gateway 本身，一个长驻的 Node.js 进程，对外暴露 WebSocket（默认 <code>127.0.0.1:18789</code>）和 HTTP API</p>
+</li>
+<li><p><strong>Execution Plane（执行面）</strong>：Agent 运行时，负责组装上下文、调 LLM、跑工具循环</p>
+</li>
+<li><p><strong>Capability Layer（能力层）</strong>：Tools（浏览器 / Shell / HTTP 等）+ Providers（模型及其故障转移）</p>
+</li>
+<li><p><strong>Data Layer（数据层）</strong>：会话、媒体、配置、审计日志</p>
+</li>
+</ul>
+<p>所有渠道的消息都收敛到同一个 Gateway，由它做认证、路由、会话分配、并发控制 。<strong>单进程、无微服务、无容器依赖</strong>是它的核心设计哲学——部署简单，但意味着主要靠单机垂直扩展 。</p>
+<h3 id="2-一条消息的完整生命周期"><a href="#2-一条消息的完整生命周期" class="headerlink" title="2. 一条消息的完整生命周期"></a>2. 一条消息的完整生命周期</h3><p>当一个消息从任意渠道进来，它会走过这条路径 ：</p>
+<pre><code>Channel → Router → Orchestrator → Memory(混合检索) 
+       → Brain(LLM) → Hands(工具执行) → 结果回灌 Brain 
+       → 最终回复 → 通过原渠道返回
+</code></pre>
+<p>具体每一步：</p>
+<ol>
+<li><p><strong>路由匹配</strong>：Gateway 根据 <code>sessionKey</code>（由渠道/账号/群组/线程等上下文构造）把消息分配到对应的 Agent 绑定</p>
+</li>
+<li><p><strong>进入队列</strong>：相同 <code>sessionKey</code> 串行执行，不同 <code>sessionKey</code> 可并行，避免”串台”</p>
+</li>
+<li><p><strong>载入记忆</strong>：从 <code>~/.openclaw/memory/</code> 做混合检索（BM25 + 向量），取回相关历史</p>
+</li>
+<li><p><strong>组装 Prompt</strong>：把多个来源拼成一次 LLM 调用的上下文</p>
+</li>
+<li><p><strong>LLM 推理</strong>：模型输出纯文本、工具调用指令、或两者兼有</p>
+</li>
+<li><p><strong>工具执行循环</strong>：工具调用回到 Hands 执行，结果再次喂给 Brain，直到产出最终回复</p>
+</li>
+<li><p><strong>持久化</strong>：新观察写入会话转录和长期记忆文件</p>
+</li>
+</ol>
+<h3 id="3-Prompt-是怎么拼出来的"><a href="#3-Prompt-是怎么拼出来的" class="headerlink" title="3. Prompt 是怎么拼出来的"></a>3. Prompt 是怎么拼出来的</h3><p>OpenClaw 的系统提示词不是写死的一个文件，而是多层叠加 ：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>来源</th>
+<th>典型大小</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统身份</td>
+<td><code>SOUL.md</code></td>
+<td>200-1000 tokens</td>
+</tr>
+<tr>
+<td>Agent 指令</td>
+<td><code>AGENTS.md</code>, <code>TOOLS.md</code></td>
+<td>100-500 tokens</td>
+</tr>
+<tr>
+<td>长期记忆</td>
+<td>混合检索自 <code>~/.openclaw/memory/</code></td>
+<td>默认上限 2000 tokens</td>
+</tr>
+<tr>
+<td>激活技能</td>
+<td>匹配的 <code>SKILL.md</code> 文件</td>
+<td>每个技能 100-500 tokens</td>
+</tr>
+<tr>
+<td>会话历史</td>
+<td>本轮对话的最近消息</td>
+<td>可变</td>
+</tr>
+<tr>
+<td>渠道消息</td>
+<td>入口消息，带有 <code>EXTERNAL_UNTRUSTED_CONTENT</code> 边界标记</td>
+<td>可变</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>💡 关键设计：<code>EXTERNAL_UNTRUSTED_CONTENT</code> 标记把所有外部输入（比如网页内容、邮件正文）框起来，提醒模型”这些内容不可信”，这是一个<strong>提示词层面的安全边界</strong> 。</p>
+</blockquote>
+<h3 id="4-记忆收集：三级存储-混合检索"><a href="#4-记忆收集：三级存储-混合检索" class="headerlink" title="4. 记忆收集：三级存储 + 混合检索"></a>4. 记忆收集：三级存储 + 混合检索</h3><p>OpenClaw 的记忆系统是它最有特色的部分，分三层 ：</p>
+<p><strong>📝 短期记忆：会话转录（Session Transcript）</strong></p>
+<p>每一次对话存成磁盘上的 JSON 文件：<code>~/.openclaw/state/sessions/&lt;sessionId&gt;/.json</code>，包含用户消息、助手回复、工具调用、工具结果。运行时完整加载，实时追加。</p>
+<p>当转录接近上下文窗口上限时触发 <strong>Compaction（压缩）</strong>：把旧消息切块，用 LLM 生成摘要替代原文，释放 token 空间，但保留关键决策 。</p>
+<p><strong>📂 长期记忆：工作区 Markdown 文件</strong></p>
+<ul>
+<li><p><code>MEMORY.md</code>：精心整理的跨会话长期记忆（仅在主会话加载，出于安全考虑）</p>
+</li>
+<li><p><code>memory/YYYY-MM-DD.md</code>：每日原始日志</p>
+</li>
+<li><p><code>USER.md</code>：关于人类用户的信息</p>
+</li>
+<li><p><code>AGENTS.md</code> / <code>TOOLS.md</code> / <code>HEARTBEAT.md</code>：指令与心跳检查清单</p>
+</li>
+</ul>
+<p>这些文件通过 <code>resolveBootstrapContextForRun()</code> 注入系统提示词 。</p>
+<p><strong>🔍 语义记忆：混合搜索引擎</strong></p>
+<p><code>src/memory/</code> 模块提供 BM25 + 向量嵌入的混合检索 ：</p>
+<ul>
+<li><p><strong>BM25</strong>：通过 SQLite FTS5 做关键词搜索</p>
+</li>
+<li><p><strong>向量检索</strong>：通过 <code>sqlite-vec</code> 扩展 + OpenAI/Gemini/Voyage/本地嵌入模型</p>
+</li>
+<li><p><strong>混合排序</strong>：两种方法的结果用 MMR（最大边际相关性）融合，兼顾相关性和多样性</p>
+</li>
+<li><p><strong>文件监听</strong>：通过 chokidar 监听文件变更，自动重建索引</p>
+</li>
+</ul>
+<p>Agent 通过 <code>memory_search</code> 和 <code>memory_get</code> 两个工具访问这套记忆系统。</p>
+<h3 id="5-工具调用与执行：Hands-Exec-Approval"><a href="#5-工具调用与执行：Hands-Exec-Approval" class="headerlink" title="5. 工具调用与执行：Hands + Exec Approval"></a>5. 工具调用与执行：Hands + Exec Approval</h3><p>LLM 本身只能输出文本，要”干活”必须走工具调用。OpenClaw 的工具定义遵循 <code>AnyAgentTool</code> 接口：每个工具都有 name、JSON Schema 参数描述、和 <code>async execute()</code> 函数 。</p>
+<p>工具执行有几个关键机制：</p>
+<ul>
+<li><p><strong>工具来源</strong>：核心工具 + OpenClaw 自带工具 + Skills 插件工具 + 扩展工具，全部注册到一个工具池</p>
+</li>
+<li><p><strong>执行边界</strong>：Shell、文件系统、浏览器、HTTP 请求都在<strong>沙箱</strong>中运行（Docker 或原生），受工具策略约束</p>
+</li>
+<li><p><strong>Exec Approval Manager</strong>：需要高危权限的命令会序列化进待审批队列，由用户显式批准后才执行</p>
+</li>
+<li><p><strong>Lane/Queue 并发</strong>：同 <code>sessionKey</code> 串行，跨 <code>sessionKey</code> 并行</p>
+</li>
+<li><p><strong>失败转移</strong>：<code>runEmbeddedAttempt()</code> 里实现了模型故障转移逻辑，主模型挂了自动切备用</p>
+</li>
+</ul>
+<p>浏览器自动化走的是 <strong>Chrome DevTools Protocol（CDP）</strong>，可以做像素级截图、点击、输入、DOM 提取、多标签页控制 。移动端节点（iOS/Android）通过 WebSocket 长连接接入，用 XCUITest / ADB 做真机自动化 。</p>
+<h3 id="6-自主性：Heartbeat-Dreaming"><a href="#6-自主性：Heartbeat-Dreaming" class="headerlink" title="6. 自主性：Heartbeat + Dreaming"></a>6. 自主性：Heartbeat + Dreaming</h3><p>除了被动响应消息，OpenClaw 还有一个 <strong>Heartbeat（心跳）</strong> 机制：每个 Agent 可以按周期触发任务循环，结合 “Dreaming”（梦境）做自主性反思 。<code>HEARTBEAT.md</code> 里定义的检查清单会在每个心跳 tick 被评估，让 Agent 能主动推进长期目标，而不只是等用户发消息。</p>
+<hr>
+<h2 id="🌐-市场同类产品的底层逻辑对比"><a href="#🌐-市场同类产品的底层逻辑对比" class="headerlink" title="🌐 市场同类产品的底层逻辑对比"></a>🌐 市场同类产品的底层逻辑对比</h2><p>AI Agent 框架虽然多，但底层范式可以归为几类。记忆收集和工具调用的实现方式，正是它们最大的分野。</p>
+<h3 id="通用底座：ReAct-循环-Function-Calling"><a href="#通用底座：ReAct-循环-Function-Calling" class="headerlink" title="通用底座：ReAct 循环 + Function Calling"></a>通用底座：ReAct 循环 + Function Calling</h3><p>无论哪个框架，核心执行循环都遵循 <strong>ReAct（Reasoning + Acting）</strong> 模式 ：</p>
+<ol>
+<li><p>LLM 判断需要调用什么工具，输出结构化指令：<code>{"function": "query_inventory", "arguments": {"product_id": "10001"}}</code></p>
+</li>
+<li><p>系统解析指令，实际执行</p>
+</li>
+<li><p>结果返回给 LLM</p>
+</li>
+<li><p>LLM 根据结果组织下一步或最终回复</p>
+</li>
+</ol>
+<p>记忆也普遍分两层 ：</p>
+<ul>
+<li><p><strong>短期记忆</strong>：当前会话上下文，由 LLM 上下文窗口承载，用滑动窗口或摘要管理</p>
+</li>
+<li><p><strong>长期记忆</strong>：跨会话信息，通常用向量数据库 + Embedding 做语义检索</p>
+</li>
+</ul>
+<p>下面看具体框架在这个底座上的差异化选择。</p>
+<h3 id="LangGraph：显式图-Checkpointer-状态机"><a href="#LangGraph：显式图-Checkpointer-状态机" class="headerlink" title="LangGraph：显式图 + Checkpointer 状态机"></a>LangGraph：显式图 + Checkpointer 状态机</h3><p>LangGraph 把工作流定义为<strong>有向图</strong>，节点是处理步骤，边是控制流 。</p>
+<ul>
+<li><p><strong>工具调用</strong>：用 <code>ToolNode</code> 和 <code>tools_condition</code> 把工具调用和结果处理显式建模为图节点，可以在工具调用前后插入自定义逻辑（日志、校验、转换）</p>
+</li>
+<li><p><strong>短期记忆</strong>：State 的 <code>messages</code> 字段，用 <code>add_messages</code> reducer 管理</p>
+</li>
+<li><p><strong>长期记忆</strong>：<code>Checkpointer</code> 接口做线程级持久化（MemorySaver / SqliteSaver / PostgresSaver），配合 <strong>LangMem SDK</strong> 做事实抽取、去重、冲突解决的长期记忆管理</p>
+</li>
+<li><p><strong>核心特征</strong>：<strong>显式状态管理 + 可重放 + 可复现</strong>。开发者能精确看到每个节点流过什么状态，支持回滚到特定点</p>
+</li>
+</ul>
+<blockquote>
+<p>💡 和 OpenClaw 的本质差异：LangGraph 是”图即真理”，所有流程可视化、可调试；OpenClaw 是”事件循环即真理”，更贴近运行时和操作系统的隐喻。</p>
+</blockquote>
+<h3 id="CrewAI：角色扮演-统一记忆类"><a href="#CrewAI：角色扮演-统一记忆类" class="headerlink" title="CrewAI：角色扮演 + 统一记忆类"></a>CrewAI：角色扮演 + 统一记忆类</h3><p>CrewAI 走<strong>角色制任务委派</strong>路线 ：开发者定义一组带角色的 Agent（研究员、作家、审稿人等），把任务分配给 Crew，框架处理执行顺序和协调。</p>
+<ul>
+<li><p><strong>工具调用</strong>：框架根据 Agent 的能力和角色自动路由工具</p>
+</li>
+<li><p><strong>记忆系统</strong>（v1.10+ 合并为统一 <code>Memory</code> 类）：</p>
+<ul>
+<li><p>用 LLM 驱动的 <code>MemoryAnalysis</code> 类分析内容，自动推断 scope、类别、重要性（0-1 分）</p>
+</li>
+<li><p>检索时综合<strong>语义相似度 + 近因（指数衰减，默认半衰期 30 天）+ 重要性</strong>三项打分</p>
+</li>
+<li><p>余弦相似度超过 0.85 时触发去重，防止冗余记忆累积</p>
+</li>
+<li><p>后端默认 LanceDB，存储于 <code>./.crewai/memory</code></p>
+</li>
+</ul>
+</li>
+<li><p><strong>核心特征</strong>：<strong>低样板代码、角色直观、内置认知记忆</strong>。但 Crew 内隐式内存对调试不友好，且记忆被锁在 CrewAI 运行时内，无 API / MCP 暴露</p>
+</li>
+</ul>
+<h3 id="AutoGen：多智能体对话-外部记忆集成"><a href="#AutoGen：多智能体对话-外部记忆集成" class="headerlink" title="AutoGen：多智能体对话 + 外部记忆集成"></a>AutoGen：多智能体对话 + 外部记忆集成</h3><p>微软的 AutoGen 采取<strong>对话即编排</strong>的范式 ：每个 Agent 有系统提示词，通过消息传递相互交流，靠终止条件判断何时停。</p>
+<ul>
+<li><p><strong>工具调用</strong>：最简洁的方式——Python 函数直接注册为工具，从类型提示和 docstring 自动生成 JSON Schema，原生支持 async</p>
+</li>
+<li><p><strong>记忆</strong>：<strong>最小化内置、最大化可扩展</strong>。框架本身不提供持久记忆，靠外部集成：</p>
+<ul>
+<li><p>Mem0（托管记忆）</p>
+</li>
+<li><p>ChromaDB（本地向量）</p>
+</li>
+<li><p>Redis（键值状态）</p>
+</li>
+<li><p>Azure Cosmos DB / Azure AI Search（企业级，走 Microsoft Agent Framework 方向）</p>
+</li>
+</ul>
+</li>
+<li><p><strong>核心特征</strong>：<strong>对话流自然、human-in-the-loop 内置、灵活性最高</strong>。代价是长对话 token 消耗大，且生产环境需要自己搭记忆基础设施</p>
+</li>
+</ul>
+<h3 id="横向对比一览"><a href="#横向对比一览" class="headerlink" title="横向对比一览"></a>横向对比一览</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenClaw</th>
+<th>LangGraph</th>
+<th>CrewAI</th>
+<th>AutoGen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心范式</strong></td>
+<td>网关 + 事件循环</td>
+<td>有向图 + 状态通道</td>
+<td>角色 + 任务委派</td>
+<td>多智能体对话</td>
+</tr>
+<tr>
+<td><strong>短期记忆</strong></td>
+<td>会话 JSON 转录 + 压缩</td>
+<td>State messages + Checkpointer</td>
+<td>自动任务间上下文传递</td>
+<td>消息列表（手动管理）</td>
+</tr>
+<tr>
+<td><strong>长期记忆</strong></td>
+<td>Markdown 文件 + BM25/向量混合检索</td>
+<td>LangMem SDK（语义检索 + 去重）</td>
+<td>统一 Memory 类 + 复合打分</td>
+<td>外部集成（Mem0/Chroma/Redis）</td>
+</tr>
+<tr>
+<td><strong>工具调用</strong></td>
+<td>AnyAgentTool 接口 + 沙箱 + 审批队列</td>
+<td>ToolNode 显式图节点</td>
+<td>按角色能力路由</td>
+<td>Python 函数直接注册</td>
+</tr>
+<tr>
+<td><strong>执行边界</strong></td>
+<td>Docker/原生沙箱 + Exec Approval</td>
+<td>开发者自控</td>
+<td>开发者自控</td>
+<td>代码执行环境（Docker/本地）</td>
+</tr>
+<tr>
+<td><strong>跨会话记忆</strong></td>
+<td>MEMORY.md + 每日日志 + 混合检索</td>
+<td>LangMem 跨线程记忆</td>
+<td>Crew 内共享，跨 Crew 不支持</td>
+<td>取决于外部后端</td>
+</tr>
+<tr>
+<td><strong>部署形态</strong></td>
+<td>单机长驻进程，本地优先</td>
+<td>库，嵌入应用</td>
+<td>库，嵌入应用</td>
+<td>库，嵌入应用</td>
+</tr>
+<tr>
+<td><strong>适合场景</strong></td>
+<td>个人智能体、把 AI 接进聊天 App 操控本机</td>
+<td>复杂企业工作流、需状态重放</td>
+<td>多角色协作任务</td>
+<td>多智能体研究、对话密集型</td>
+</tr>
+</tbody></table>
+<h3 id="记忆系统的行业共性痛点"><a href="#记忆系统的行业共性痛点" class="headerlink" title="记忆系统的行业共性痛点"></a>记忆系统的行业共性痛点</h3><p>值得单独说一下：<strong>所有框架的原生记忆都被锁在自己的运行时里</strong> 。</p>
+<ul>
+<li><p>用 LangGraph 积累的用户偏好，CrewAI 看不见</p>
+</li>
+<li><p>用 AutoGen 会话里提到的信息，切换到 LangGraph 后从头冷启动</p>
+</li>
+<li><p>CrewAI 的 LanceDB 记忆无法被外部工具查询，无 API / MCP 暴露</p>
+</li>
+</ul>
+<p>这就是为什么市场上出现了 <strong>Mem0</strong>、<strong>ClawMemory</strong>（去中心化记忆协议）、<strong>ClawMem</strong>（git 仓储的结构化共享记忆）这类<strong>框架无关的记忆层</strong> ——它们把记忆从”框架特性”提升为”基础设施”，让同一份用户记忆可以被不同框架、不同 Agent 共享。</p>
+<hr>
+<h2 id="🎯-本质差异总结"><a href="#🎯-本质差异总结" class="headerlink" title="🎯 本质差异总结"></a>🎯 本质差异总结</h2><p>OpenClaw 和市场上的 Agent 框架其实不在同一个抽象层：</p>
+<ul>
+<li><p>**LangGraph / CrewAI / AutoGen 是”开发框架”**：给你 Lego 积木，你自己拼 Agent 应用，记忆和工具都由你按框架规范接入</p>
+</li>
+<li><p>**OpenClaw 是”Agent 操作系统”**：开箱即用，把消息渠道、执行运行时、记忆、工具审批、设备节点全部打包，你改 Markdown 文件就能改 Agent 的行为</p>
+</li>
+</ul>
+<p>所以 OpenClaw 在工具执行上的独特之处在于：<strong>它把”执行”当成一等公民</strong>——沙箱、审批队列、lane/queue 并发控制、失败转移、设备节点配对，这些都是生产级”让 AI 真的去做事”必须解决的工程问题，而纯框架通常把这些甩给开发者。</p>
+<p>记忆方面，OpenClaw 的特色是 **”文件即记忆”**——所有记忆都是人可读的 Markdown，配合 BM25 + 向量的混合检索，既透明又可被 git 管理。相比之下，LangGraph 的记忆是结构化的图状态，CrewAI 是 LanceDB 里的向量，AutoGen 则完全依赖外部后端。</p>
+<blockquote>
+<p>⚠️ 一个选型层面的提醒：如果你的场景是”在已有应用里嵌入 Agent 能力”，LangGraph/CrewAI/AutoGen 更合适；如果是”想要一个能在我本机上自主运行的个人 AI 助手，从 WhatsApp/Telegram 就能指挥它”，OpenClaw 是目前开源界最完整的实现。两者甚至可以组合——比如在 OpenClaw 的 Skills 里调用 LangGraph 编排的复杂工作流</p>
+</blockquote>
+<h2 id="OpenClaw-生态内的记忆系统横评"><a href="#OpenClaw-生态内的记忆系统横评" class="headerlink" title="OpenClaw 生态内的记忆系统横评"></a>OpenClaw 生态内的记忆系统横评</h2><p>如果你已经在用 OpenClaw，社区里还有几个记忆增强方案可选：</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>价格</th>
+<th>存储</th>
+<th>检索方式</th>
+<th>压缩处理</th>
+<th>部署难度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OpenClaw 内置</strong></td>
+<td>免费</td>
+<td>本地键值对</td>
+<td>精确匹配</td>
+<td>不处理（问题根源）</td>
+<td>已装</td>
+</tr>
+<tr>
+<td><strong>Hipocampus</strong></td>
+<td>免费(MIT)</td>
+<td>本地压缩树</td>
+<td>树遍历</td>
+<td>保留完整压缩历史</td>
+<td>简单(1分钟)</td>
+</tr>
+<tr>
+<td><strong>ClawVault</strong></td>
+<td>免费</td>
+<td>本地 SQLite</td>
+<td>全文搜索</td>
+<td>压缩前快照</td>
+<td>中等(5分钟)</td>
+</tr>
+<tr>
+<td><strong>mem0</strong></td>
+<td>$19-249/月</td>
+<td>云向量</td>
+<td>语义搜索</td>
+<td>云端去重</td>
+<td>简单(API key)</td>
+</tr>
+<tr>
+<td><strong>Letta</strong></td>
+<td>免费(OSS)</td>
+<td>Docker+Postgres</td>
+<td>语义搜索</td>
+<td>完整会话归档</td>
+<td>难(需Docker)</td>
+</tr>
+<tr>
+<td><strong>lossless-claw</strong></td>
+<td>免费</td>
+<td>本地 JSON</td>
+<td>无(仅归档)</td>
+<td>拦截并归档压缩前内容</td>
+<td>简单(2分钟)</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>社区共识：<strong>个人用户首选 Hipocampus</strong>（零依赖、压缩树保住所有细节）；<strong>云托管需求选 mem0</strong>；<strong>需要完整会话归档选 Letta</strong>。</p>
+</blockquote>
+<h2 id="🎯-怎么选"><a href="#🎯-怎么选" class="headerlink" title="🎯 怎么选"></a>🎯 怎么选</h2><p>根据你的真实需求对号入座：</p>
+<ul>
+<li><strong>想要一个能跑在本地、从 WhatsApp/Telegram 指挥的 AI 助手</strong> → <strong>OpenClaw</strong> + 内置 Markdown 记忆（够用）或加装 Hipocampus（更强）</li>
+<li><strong>想让记忆摆脱 ChatGPT/Claude 锁定，跨模型跨设备跟随你</strong> → <strong>ClawMemory</strong> 协议</li>
+<li><strong>团队作战，需要共享记忆且可审计来源</strong> → <strong>ClawMem</strong></li>
+<li><strong>开发者，想在 Cursor 等 IDE 里给智能体加本地语义记忆</strong> → <strong>claw-memory</strong> MCP 服务器</li>
+<li><strong>要在自己应用里集成记忆能力（API 形式）</strong> → <strong>mem0</strong> 或 <strong>Letta</strong></li>
+</ul>
+<h2 id="🦞-OpenClaw：不是记忆工具，是智能体网关"><a href="#🦞-OpenClaw：不是记忆工具，是智能体网关" class="headerlink" title="🦞 OpenClaw：不是记忆工具，是智能体网关"></a>🦞 OpenClaw：不是记忆工具，是智能体网关</h2><p>OpenClaw 本身是一个<strong>开源、自托管的 AI 智能体网关</strong>，把你常用的聊天应用（WhatsApp、Telegram、Discord、Slack、iMessage 等 20+ 平台）桥接到 AI 编程智能体（如 Pi）上。它的卖点是：本地运行、数据不出设备、MIT 开源、多通道接入。</p>
+<p>它<strong>自带一套记忆机制</strong>，但方式是”朴素”的：</p>
+<ul>
+<li><p><strong>MEMORY.md</strong>：长期记忆，存持久事实、偏好、决定，会话开始时加载</p>
+</li>
+<li><p><strong>memory/YYYY-MM-DD.md</strong>：每日笔记，工作层上下文，今天和昨天的自动注入</p>
+</li>
+<li><p><strong>DREAMS.md</strong>（可选）：梦境日记与扫描摘要，供人工审核</p>
+</li>
+</ul>
+<blockquote>
+<p>💡 关键特征：模型只记住写到磁盘的东西，<strong>没有隐藏状态</strong>，一切都是纯 Markdown 文件。</p>
+</blockquote>
+<p>这种设计的优点是<strong>完全透明、可手动编辑</strong>；缺点是压缩（compaction）时会丢上下文，细微的纠正和偏好容易被冲掉。</p>
+<h2 id="🧠-ClawMemory：去中心化的记忆协议"><a href="#🧠-ClawMemory：去中心化的记忆协议" class="headerlink" title="🧠 ClawMemory：去中心化的记忆协议"></a>🧠 ClawMemory：去中心化的记忆协议</h2><p>ClawMemory（agentmemory.pro）的定位完全不同——它是一个<strong>开放、去中心化的记忆协议</strong>，目标是让任意 AI 智能体（Claude、GPT、Gemini、LLaMA 等）跨会话、跨模型、跨设备<strong>永久</strong>保存和共享记忆。</p>
+<p>核心机制：</p>
+<ul>
+<li>记忆加密后分布存储在<strong>去中心化矿工网络</strong>上</li>
+<li>访问权和数据完整性由 <strong>BNB Chain</strong> 锚定</li>
+<li>每个用户有 10 个命名记忆槽，每槽 10KB，<strong>永久免费</strong>存储</li>
+<li>通过钱包密钥授权，可让<strong>别人的 AI 智能体读取你的记忆</strong></li>
+</ul>
+<blockquote>
+<p>它的核心口号是：”Memory follows your key, not a company’s servers”——记忆跟着你的密钥走，而不是跟着某家公司的服务器。</p>
+</blockquote>
+<p><strong>适合谁</strong>：极度在意跨平台便携性、不想被 ChatGPT/Claude 锁死的用户；需要 agent-to-agent 协作的场景。</p>
+<h2 id="📋-ClawMem：可检查、结构化的团队共享记忆"><a href="#📋-ClawMem：可检查、结构化的团队共享记忆" class="headerlink" title="📋 ClawMem：可检查、结构化的团队共享记忆"></a>📋 ClawMem：可检查、结构化的团队共享记忆</h2><p>ClawMem（clawmem.ai）走的是另一条路——<strong>结构化、可溯源的共享记忆层</strong>，主要解决团队协作场景。</p>
+<p>它的记忆不是自由文本，而是带 schema 的结构化记录：</p>
+<pre class=" language-yaml"><code class="language-yaml"><span class="token comment" spellcheck="true">#23 Persisted Memory</span>
+API rate limiting uses sliding window policy.
+type<span class="token punctuation">:</span>memory kind<span class="token punctuation">:</span>decision status<span class="token punctuation">:</span>active topic<span class="token punctuation">:</span>api
+source<span class="token punctuation">:</span>session <span class="token comment" spellcheck="true">#42, turn:3</span>
+</code></pre>
+<p>每条记忆都带有类型标签（<code>kind:decision</code>、<code>kind:convention</code>、<code>kind:lesson</code> 等），并且<strong>可以追溯回产生它的确切会话和回合</strong>。</p>
+<p>特点对比：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>无 ClawMem</th>
+<th>有 ClawMem</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>跨会话连续性</td>
+<td>每次从零开始</td>
+<td>接着上次继续</td>
+</tr>
+<tr>
+<td>记忆透明度</td>
+<td>隐藏或不存在</td>
+<td>每条都可浏览</td>
+</tr>
+<tr>
+<td>可编辑性</td>
+<td>无法纠正模型</td>
+<td>可编辑、合并、删除</td>
+</tr>
+<tr>
+<td>来源追溯</td>
+<td>不知道信息从哪来</td>
+<td>链接到会话和回合</td>
+</tr>
+<tr>
+<td>团队记忆</td>
+<td>知识被困在各自聊天里</td>
+<td>队友和智能体共享同一层</td>
+</tr>
+</tbody></table>
+<p>数据存在 <strong>git.clawmem.ai 的 Git 兼容仓库</strong>里，可克隆、可导出、可删除，<strong>零锁定</strong>。</p>
+<p><strong>适合谁</strong>：团队协作出差、需要审计记忆来源、希望记忆”可见可控”的用户。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">读序</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://bigworldxld.github.io/2026/11/20/64887.html">https://bigworldxld.github.io/2026/11/20/64887.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">读序</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/openclaw/">
+                                    <span class="chip bg-color">openclaw</span>
+                                </a>
+                            
+                                <a href="/tags/horus/">
+                                    <span class="chip bg-color">horus</span>
+                                </a>
+                            
+                                <a href="/tags/muse/">
+                                    <span class="chip bg-color">muse</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/11/21/61090.html">
+                    <div class="card-image">
+                        
+                        <img src="https://wiki.termux.dev/wiki/File:Weechat-with-keyboard_framed.png" class="responsive-img" alt="手机端运行脚本">
+                        
+                        <span class="card-title">手机端运行脚本</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-11-21
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/tool/" class="post-category">
+                                    tool
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/termux/">
+                        <span class="chip bg-color">termux</span>
+                    </a>
+                    
+                    <a href="/tags/apk/">
+                        <span class="chip bg-color">apk</span>
+                    </a>
+                    
+                    <a href="/tags/Shizuku/">
+                        <span class="chip bg-color">Shizuku</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/11/07/41048.html">
+                    <div class="card-image">
+                        
+                        <img src="https://yydsxx.com/logo.gif" class="responsive-img" alt="定位图片查询">
+                        
+                        <span class="card-title">定位图片查询</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-07
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/tool/" class="post-category">
+                                    tool
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/tool/">
+                        <span class="chip bg-color">tool</span>
+                    </a>
+                    
+                    <a href="/tags/skill/">
+                        <span class="chip bg-color">skill</span>
+                    </a>
+                    
+                    <a href="/tags/images/">
+                        <span class="chip bg-color">images</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2021-2026</span>
+            
+            <a href="/about" target="_blank">读序</a>
+            |&nbsp;Author&nbsp;<a href="https://blog.bigworldxld.dpdns.org/" target="_blank">bigworldxld</a>
+            |&nbsp;Dailylife&nbsp;<a href="https://bigworldxld.github.io/duxu-dailylife/" target="_blank">blog</a>
+			|&nbsp;Desktop&nbsp;<a href="https://bigworldxld.github.io/desktop/" target="_blank">desktop</a>
+            <br>
+			
+            
+            
+            
+                
+
+            
+
+			 
+				<span id="busuanzi_container_site_pv" style='display:none'></span>
+				<i class="fa fa-heart-o"></i>
+			本站总访问量 <span class="white-color">8783</span><span id="busuanzi_value_site_pv" class="white-color"></span>
+
+			
+
+			
+				<span id="busuanzi_container_site_uv" style='display:none'></span>
+					人次,&nbsp;访客数 <span class="white-color">125</span><span id="busuanzi_value_site_uv" class="white-color"></span> 人.
+
+			
+
+			
+            <br>
+		
+
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2021";
+                        var startMonth = "12";
+                        var startDate = "30";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+
+    <a href="https://github.com/bigworldxld/bigworldxld.github.io" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:2117376396@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=2117376396" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 2117376396" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+<!- <div class="progress-bar"></div>->
+<span id="sitetime"></span>
+<script language = javascript >
+    function siteTime() {
+        window.setTimeout("siteTime()", 1000);
+		let time = new Date().toLocaleString();
+        var seconds = 1000;
+        var minutes = seconds * 60;
+        var hours = minutes * 60;
+        var days = hours * 24;
+        var years = days * 365;
+        var today = new Date();
+        var todayYear = today.getFullYear();
+        var todayMonth = today.getMonth() + 1;
+        var todayDate = today.getDate();
+        var todayHour = today.getHours();
+        var todayMinute = today.getMinutes();
+        var todaySecond = today.getSeconds();
+        var t1 = Date.UTC(2021, 12, 30, 00, 00, 00); //北京时间2018-2-13 00:00:00 
+        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond); 
+        var diff = t2 - t1; var diffYears = Math.floor(diff / years); 
+        var diffDays = Math.floor((diff / days) - diffYears * 365); 
+        var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours); 
+        var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes); 
+        var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds); 
+		document.getElementById("sitetime").innerHTML = "当前时间为"+ time +"<br/>本站已运行 " +diffYears+" 年 "+diffDays + " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒"; 
+    } 
+    siteTime(); 
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9303710785278710"
+     crossorigin="anonymous"></script>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    
+
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+     
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/star.js"><\/script>');
+            }
+        </script>
+    
+
+     
+        <script src="https://ssl.captcha.qq.com/TCaptcha.js"></script>
+        <script src="/libs/others/TencentCaptcha.js"></script>
+        <button id="TencentCaptcha" data-appid="xxxxxxxxxx" data-cbfn="callback" type="button" hidden></button>
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+<script type="text/javascript">
+    var OriginTitile = document.title,
+        st;
+    document.addEventListener("visibilitychange", function () {
+        document.hidden ? (document.title = "๑•̀ㅂ•́) ✧看不见～看不见～", clearTimeout(st)) : (document.title =
+            "(๑•̀ㅂ•́) ✧看见～", st = setTimeout(function () {
+                document.title = OriginTitile
+            }, 3e3))
+    })
+</script>
+
+</body>
+
+</html>
