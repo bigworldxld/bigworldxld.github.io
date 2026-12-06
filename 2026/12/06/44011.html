@@ -696,7 +696,7 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    12 分
+                    13 分
                 </div>
                 
 
@@ -903,6 +903,10 @@ set NODE_EXTRA_CA_CERTS=%USERPROFILE%\.mitmproxy\mitmproxy-ca-cert.pem
 <blockquote>
 <p><code>NODE_EXTRA_CA_CERTS</code> 专门解决 Claude Code / Cursor 等 Node 工具报 <code>CERTIFICATE_VERIFY_FAILED</code> 的问题。</p>
 <p>想让 localhost 等不走代理，可在 <code>lli.toml</code> 配 <code>no_proxy</code>，或跑 <code>lli config --proxy-help</code> 看说明。</p>
+<p>不清全局，只让 gitee.com 这个域名绕开代理：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token function">git</span> config --global http.https://gitee.com.proxy <span class="token string">""</span>
+<span class="token function">git</span> config --global https.https://gitee.com.proxy <span class="token string">""</span>
+</code></pre>
 </blockquote>
 <h3 id="配置文件-lli-toml"><a href="#配置文件-lli-toml" class="headerlink" title="配置文件 lli.toml"></a>配置文件 lli.toml</h3><p>查看当前配置（含上游 CA 路径等）：</p>
 <pre class=" language-bash"><code class="language-bash">lli config --show
