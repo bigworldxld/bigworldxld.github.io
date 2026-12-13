@@ -6,7 +6,7 @@
   <link href="https://bigworldxld.github.io/atom.xml" rel="self"/>
   
   <link href="https://bigworldxld.github.io/"/>
-  <updated>2026-12-06T08:33:34.913Z</updated>
+  <updated>2026-12-13T08:57:41.394Z</updated>
   <id>https://bigworldxld.github.io/</id>
   
   <author>
@@ -15,6 +15,33 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>AppUI自动化录制插件</title>
+    <link href="https://bigworldxld.github.io/2026/12/13/25835.html"/>
+    <id>https://bigworldxld.github.io/2026/12/13/25835.html</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-13T08:57:41.394Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;link rel=&quot;stylesheet&quot; class=&quot;aplayer-secondary-style-marker&quot; href=&quot;\assets\css\APlayer.min.css&quot;&gt;&lt;script src=&quot;\assets\js\APlayer.min.js&quot;</summary>
+        
+      
+    
+    
+    
+    
+    <category term="android" scheme="https://bigworldxld.github.io/tags/android/"/>
+    
+    <category term="ios" scheme="https://bigworldxld.github.io/tags/ios/"/>
+    
+    <category term="harmonyOS" scheme="https://bigworldxld.github.io/tags/harmonyOS/"/>
+    
+  </entry>
   
   <entry>
     <title>LLM抓包</title>
