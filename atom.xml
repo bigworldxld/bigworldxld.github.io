@@ -6,7 +6,7 @@
   <link href="https://bigworldxld.github.io/atom.xml" rel="self"/>
   
   <link href="https://bigworldxld.github.io/"/>
-  <updated>2026-12-13T08:57:41.394Z</updated>
+  <updated>2026-12-19T07:39:27.775Z</updated>
   <id>https://bigworldxld.github.io/</id>
   
   <author>
@@ -17,11 +17,11 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>AppUI自动化录制插件</title>
-    <link href="https://bigworldxld.github.io/2026/12/13/25835.html"/>
-    <id>https://bigworldxld.github.io/2026/12/13/25835.html</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T08:57:41.394Z</updated>
+    <title>视频下载</title>
+    <link href="https://bigworldxld.github.io/2026/12/19/21145.html"/>
+    <id>https://bigworldxld.github.io/2026/12/19/21145.html</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T07:39:27.775Z</updated>
     
     
       
@@ -33,6 +33,35 @@
       
     
     
+    
+    <category term="tool" scheme="https://bigworldxld.github.io/categories/tool/"/>
+    
+    
+    <category term="yt-dlp" scheme="https://bigworldxld.github.io/tags/yt-dlp/"/>
+    
+    <category term="whisper.cpp" scheme="https://bigworldxld.github.io/tags/whisper-cpp/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AppUI自动化录制插件</title>
+    <link href="https://bigworldxld.github.io/2026/12/13/25835.html"/>
+    <id>https://bigworldxld.github.io/2026/12/13/25835.html</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-19T07:39:19.347Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;link rel=&quot;stylesheet&quot; class=&quot;aplayer-secondary-style-marker&quot; href=&quot;\assets\css\APlayer.min.css&quot;&gt;&lt;script src=&quot;\assets\js\APlayer.min.js&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="tool" scheme="https://bigworldxld.github.io/categories/tool/"/>
     
     
     <category term="android" scheme="https://bigworldxld.github.io/tags/android/"/>
@@ -48,7 +77,7 @@
     <link href="https://bigworldxld.github.io/2026/12/06/44011.html"/>
     <id>https://bigworldxld.github.io/2026/12/06/44011.html</id>
     <published>2026-12-06T00:00:00.000Z</published>
-    <updated>2026-12-06T08:33:34.913Z</updated>
+    <updated>2026-12-19T07:39:12.883Z</updated>
     
     
       
@@ -60,6 +89,8 @@
       
     
     
+    
+    <category term="tool" scheme="https://bigworldxld.github.io/categories/tool/"/>
     
     
     <category term="LLM" scheme="https://bigworldxld.github.io/tags/LLM/"/>
